@@ -5,13 +5,15 @@ import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule)
-
+  app.setGlobalPrefix("/api/v1")
   app.useGlobalPipes(new ValidationPipe({
     whitelist:true,
     transform:true
   }))
 
-  const config = new DocumentBuilder().build()
+  const config = new DocumentBuilder()
+  .addBearerAuth()
+  .build()
 
   const DocumentFactory = () => SwaggerModule.createDocument(app, config)
 
