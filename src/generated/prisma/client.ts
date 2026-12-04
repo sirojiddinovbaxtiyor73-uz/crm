@@ -45,6 +45,11 @@ export { Prisma }
  */
 export type Centers = Prisma.CentersModel
 /**
+ * Model Creators
+ * 
+ */
+export type Creators = Prisma.CreatorsModel
+/**
  * Model Branches
  * 
  */

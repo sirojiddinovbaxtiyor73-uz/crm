@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Centers: 'Centers',
+  Creators: 'Creators',
   Branches: 'Branches',
   Staff: 'Staff',
   Rooms: 'Rooms',
@@ -82,14 +83,27 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const CentersScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  phone: 'phone',
-  password: 'password',
   status: 'status',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
 
 export type CentersScalarFieldEnum = (typeof CentersScalarFieldEnum)[keyof typeof CentersScalarFieldEnum]
+
+
+export const CreatorsScalarFieldEnum = {
+  id: 'id',
+  fullname: 'fullname',
+  phone: 'phone',
+  role: 'role',
+  password: 'password',
+  center_id: 'center_id',
+  status: 'status',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type CreatorsScalarFieldEnum = (typeof CreatorsScalarFieldEnum)[keyof typeof CreatorsScalarFieldEnum]
 
 
 export const BranchesScalarFieldEnum = {

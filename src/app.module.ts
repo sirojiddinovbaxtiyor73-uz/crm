@@ -5,6 +5,7 @@ import { SeederModule } from './core/seed/seeder.module';
 import { CentersModule } from './modules/centers/centers.module';
 import { BranchesModule } from './modules/branches/branches.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { CreatorsModule } from './modules/creators/creators.module';
 
 @Module({
   imports: [
@@ -15,7 +16,8 @@ import { AuthModule } from './modules/auth/auth.module';
     SeederModule,
     AuthModule,
     CentersModule,
-    BranchesModule
+    BranchesModule,
+    CreatorsModule
   ],
 
 })

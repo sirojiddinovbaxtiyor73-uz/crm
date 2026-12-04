@@ -29,8 +29,32 @@ export class AuthService {
         return {
             success: true,
             message: "You are login",
-            accessToken:this.jwtServise.sign(existStaff,{secret:process.env.JWT_SECRET})
+            accessToken: this.jwtServise.sign(existStaff, { secret: process.env.JWT_SECRET })
         }
     }
+
+    // async loginCreator(payload: LoginDto) {
+    //     const { phone, password } = payload
+
+    //     let existCreator = await this.prisma.centers.findFirst({
+    //         where: {
+    //             phone: phone
+    //         }
+    //     })
+
+    //     if (!existCreator) {
+    //         throw new NotFoundException("Creator not found with this phone or password")
+    //     }
+
+    //     if (!await argon.verify(existCreator.password, password)) {
+    //         throw new NotFoundException("Password incorrect")
+    //     }
+
+    //     return {
+    //         success: true,
+    //         message: "You are login",
+    //         accessToken: this.jwtServise.sign(existCreator, { secret: process.env.JWT_SECRET })
+    //     }
+    // }
 
 }

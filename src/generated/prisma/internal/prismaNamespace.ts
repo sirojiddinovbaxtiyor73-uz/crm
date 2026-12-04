@@ -398,6 +398,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Centers: 'Centers',
+  Creators: 'Creators',
   Branches: 'Branches',
   Staff: 'Staff',
   Rooms: 'Rooms',
@@ -422,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "centers" | "branches" | "staff" | "rooms" | "courses" | "teachers" | "groups" | "teachersGroup" | "students" | "groupStudents"
+    modelProps: "centers" | "creators" | "branches" | "staff" | "rooms" | "courses" | "teachers" | "groups" | "teachersGroup" | "students" | "groupStudents"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -497,6 +498,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CentersCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CentersCountAggregateOutputType> | number
+        }
+      }
+    }
+    Creators: {
+      payload: Prisma.$CreatorsPayload<ExtArgs>
+      fields: Prisma.CreatorsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CreatorsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CreatorsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorsPayload>
+        }
+        findFirst: {
+          args: Prisma.CreatorsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CreatorsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorsPayload>
+        }
+        findMany: {
+          args: Prisma.CreatorsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorsPayload>[]
+        }
+        create: {
+          args: Prisma.CreatorsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorsPayload>
+        }
+        createMany: {
+          args: Prisma.CreatorsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CreatorsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorsPayload>[]
+        }
+        delete: {
+          args: Prisma.CreatorsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorsPayload>
+        }
+        update: {
+          args: Prisma.CreatorsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorsPayload>
+        }
+        deleteMany: {
+          args: Prisma.CreatorsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CreatorsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CreatorsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorsPayload>[]
+        }
+        upsert: {
+          args: Prisma.CreatorsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreatorsPayload>
+        }
+        aggregate: {
+          args: Prisma.CreatorsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCreators>
+        }
+        groupBy: {
+          args: Prisma.CreatorsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CreatorsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CreatorsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CreatorsCountAggregateOutputType> | number
         }
       }
     }
@@ -1208,14 +1283,27 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const CentersScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  phone: 'phone',
-  password: 'password',
   status: 'status',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
 
 export type CentersScalarFieldEnum = (typeof CentersScalarFieldEnum)[keyof typeof CentersScalarFieldEnum]
+
+
+export const CreatorsScalarFieldEnum = {
+  id: 'id',
+  fullname: 'fullname',
+  phone: 'phone',
+  role: 'role',
+  password: 'password',
+  center_id: 'center_id',
+  status: 'status',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type CreatorsScalarFieldEnum = (typeof CreatorsScalarFieldEnum)[keyof typeof CreatorsScalarFieldEnum]
 
 
 export const BranchesScalarFieldEnum = {
@@ -1663,6 +1751,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   centers?: Prisma.CentersOmit
+  creators?: Prisma.CreatorsOmit
   branches?: Prisma.BranchesOmit
   staff?: Prisma.StaffOmit
   rooms?: Prisma.RoomsOmit

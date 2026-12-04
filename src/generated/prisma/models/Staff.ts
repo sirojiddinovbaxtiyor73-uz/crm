@@ -560,10 +560,6 @@ export type StaffUncheckedUpdateManyWithoutBranchNestedInput = {
   deleteMany?: Prisma.StaffScalarWhereInput | Prisma.StaffScalarWhereInput[]
 }
 
-export type EnumRolesFieldUpdateOperationsInput = {
-  set?: $Enums.Roles
-}
-
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }

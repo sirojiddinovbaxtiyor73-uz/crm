@@ -1,0 +1,1 @@
+ALTER TYPE "Roles" RENAME VALUE 'cretor' TO 'creator';

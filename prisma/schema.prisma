@@ -31,6 +31,7 @@ enum WeekDays {
 
 enum Roles {
   superadmin
+  creator
   admin
   teacher
   student
@@ -40,15 +41,30 @@ enum Roles {
 model Centers {
   id         Int      @id @default(autoincrement())
   name       String   @unique
-  phone      String   @unique
-  password   String
   status     Status   @default(active)
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
 
   branches Branches[]
+  creators Creators[]
 
   @@map("centers")
+}
+
+model Creators {
+  id         Int      @id @default(autoincrement())
+  fullname   String
+  phone      String   @unique
+  role       Roles    @default(creator)
+  password   String
+  center_id  Int
+  status     Status   @default(active)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  center Centers @relation(fields: [center_id], references: [id])
+
+  @@unique([center_id])
 }
 
 model Branches {

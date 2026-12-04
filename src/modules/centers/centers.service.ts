@@ -16,7 +16,6 @@ export class CentersService {
             select: {
                 id: true,
                 name: true,
-                phone: true,
                 created_at: true
             }
         })
@@ -28,11 +27,9 @@ export class CentersService {
     }
 
     async createCenter(payload: CreateCenterDto) {
-        const hashPassword = await argon.hash(payload.password)
         await this.prisma.centers.create({
             data: {
-                ...payload,
-                password: hashPassword
+                ...payload
             }
         })
         return {

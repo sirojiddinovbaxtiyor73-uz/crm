@@ -42,6 +42,7 @@ export type WeekDays = (typeof WeekDays)[keyof typeof WeekDays]
 
 export const Roles = {
   superadmin: 'superadmin',
+  creator: 'creator',
   admin: 'admin',
   teacher: 'teacher',
   student: 'student',

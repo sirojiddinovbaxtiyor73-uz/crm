@@ -37,8 +37,6 @@ export type CentersSumAggregateOutputType = {
 export type CentersMinAggregateOutputType = {
   id: number | null
   name: string | null
-  phone: string | null
-  password: string | null
   status: $Enums.Status | null
   created_at: Date | null
   updated_at: Date | null
@@ -47,8 +45,6 @@ export type CentersMinAggregateOutputType = {
 export type CentersMaxAggregateOutputType = {
   id: number | null
   name: string | null
-  phone: string | null
-  password: string | null
   status: $Enums.Status | null
   created_at: Date | null
   updated_at: Date | null
@@ -57,8 +53,6 @@ export type CentersMaxAggregateOutputType = {
 export type CentersCountAggregateOutputType = {
   id: number
   name: number
-  phone: number
-  password: number
   status: number
   created_at: number
   updated_at: number
@@ -77,8 +71,6 @@ export type CentersSumAggregateInputType = {
 export type CentersMinAggregateInputType = {
   id?: true
   name?: true
-  phone?: true
-  password?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -87,8 +79,6 @@ export type CentersMinAggregateInputType = {
 export type CentersMaxAggregateInputType = {
   id?: true
   name?: true
-  phone?: true
-  password?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -97,8 +87,6 @@ export type CentersMaxAggregateInputType = {
 export type CentersCountAggregateInputType = {
   id?: true
   name?: true
-  phone?: true
-  password?: true
   status?: true
   created_at?: true
   updated_at?: true
@@ -194,8 +182,6 @@ export type CentersGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type CentersGroupByOutputType = {
   id: number
   name: string
-  phone: string
-  password: string
   status: $Enums.Status
   created_at: Date
   updated_at: Date
@@ -227,44 +213,39 @@ export type CentersWhereInput = {
   NOT?: Prisma.CentersWhereInput | Prisma.CentersWhereInput[]
   id?: Prisma.IntFilter<"Centers"> | number
   name?: Prisma.StringFilter<"Centers"> | string
-  phone?: Prisma.StringFilter<"Centers"> | string
-  password?: Prisma.StringFilter<"Centers"> | string
   status?: Prisma.EnumStatusFilter<"Centers"> | $Enums.Status
   created_at?: Prisma.DateTimeFilter<"Centers"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Centers"> | Date | string
   branches?: Prisma.BranchesListRelationFilter
+  creators?: Prisma.CreatorsListRelationFilter
 }
 
 export type CentersOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
-  password?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   branches?: Prisma.BranchesOrderByRelationAggregateInput
+  creators?: Prisma.CreatorsOrderByRelationAggregateInput
 }
 
 export type CentersWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   name?: string
-  phone?: string
   AND?: Prisma.CentersWhereInput | Prisma.CentersWhereInput[]
   OR?: Prisma.CentersWhereInput[]
   NOT?: Prisma.CentersWhereInput | Prisma.CentersWhereInput[]
-  password?: Prisma.StringFilter<"Centers"> | string
   status?: Prisma.EnumStatusFilter<"Centers"> | $Enums.Status
   created_at?: Prisma.DateTimeFilter<"Centers"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Centers"> | Date | string
   branches?: Prisma.BranchesListRelationFilter
-}, "id" | "name" | "phone">
+  creators?: Prisma.CreatorsListRelationFilter
+}, "id" | "name">
 
 export type CentersOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
-  password?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -281,8 +262,6 @@ export type CentersScalarWhereWithAggregatesInput = {
   NOT?: Prisma.CentersScalarWhereWithAggregatesInput | Prisma.CentersScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Centers"> | number
   name?: Prisma.StringWithAggregatesFilter<"Centers"> | string
-  phone?: Prisma.StringWithAggregatesFilter<"Centers"> | string
-  password?: Prisma.StringWithAggregatesFilter<"Centers"> | string
   status?: Prisma.EnumStatusWithAggregatesFilter<"Centers"> | $Enums.Status
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Centers"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"Centers"> | Date | string
@@ -290,51 +269,45 @@ export type CentersScalarWhereWithAggregatesInput = {
 
 export type CentersCreateInput = {
   name: string
-  phone: string
-  password: string
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
   branches?: Prisma.BranchesCreateNestedManyWithoutCenterInput
+  creators?: Prisma.CreatorsCreateNestedManyWithoutCenterInput
 }
 
 export type CentersUncheckedCreateInput = {
   id?: number
   name: string
-  phone: string
-  password: string
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
   branches?: Prisma.BranchesUncheckedCreateNestedManyWithoutCenterInput
+  creators?: Prisma.CreatorsUncheckedCreateNestedManyWithoutCenterInput
 }
 
 export type CentersUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branches?: Prisma.BranchesUpdateManyWithoutCenterNestedInput
+  creators?: Prisma.CreatorsUpdateManyWithoutCenterNestedInput
 }
 
 export type CentersUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branches?: Prisma.BranchesUncheckedUpdateManyWithoutCenterNestedInput
+  creators?: Prisma.CreatorsUncheckedUpdateManyWithoutCenterNestedInput
 }
 
 export type CentersCreateManyInput = {
   id?: number
   name: string
-  phone: string
-  password: string
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
@@ -342,8 +315,6 @@ export type CentersCreateManyInput = {
 
 export type CentersUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -352,8 +323,6 @@ export type CentersUpdateManyMutationInput = {
 export type CentersUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -362,8 +331,6 @@ export type CentersUncheckedUpdateManyInput = {
 export type CentersCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
-  password?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -376,8 +343,6 @@ export type CentersAvgOrderByAggregateInput = {
 export type CentersMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
-  password?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -386,8 +351,6 @@ export type CentersMaxOrderByAggregateInput = {
 export type CentersMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
-  password?: Prisma.SortOrder
   status?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -422,6 +385,20 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type CentersCreateNestedOneWithoutCreatorsInput = {
+  create?: Prisma.XOR<Prisma.CentersCreateWithoutCreatorsInput, Prisma.CentersUncheckedCreateWithoutCreatorsInput>
+  connectOrCreate?: Prisma.CentersCreateOrConnectWithoutCreatorsInput
+  connect?: Prisma.CentersWhereUniqueInput
+}
+
+export type CentersUpdateOneRequiredWithoutCreatorsNestedInput = {
+  create?: Prisma.XOR<Prisma.CentersCreateWithoutCreatorsInput, Prisma.CentersUncheckedCreateWithoutCreatorsInput>
+  connectOrCreate?: Prisma.CentersCreateOrConnectWithoutCreatorsInput
+  upsert?: Prisma.CentersUpsertWithoutCreatorsInput
+  connect?: Prisma.CentersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CentersUpdateToOneWithWhereWithoutCreatorsInput, Prisma.CentersUpdateWithoutCreatorsInput>, Prisma.CentersUncheckedUpdateWithoutCreatorsInput>
+}
+
 export type CentersCreateNestedOneWithoutBranchesInput = {
   create?: Prisma.XOR<Prisma.CentersCreateWithoutBranchesInput, Prisma.CentersUncheckedCreateWithoutBranchesInput>
   connectOrCreate?: Prisma.CentersCreateOrConnectWithoutBranchesInput
@@ -436,23 +413,71 @@ export type CentersUpdateOneRequiredWithoutBranchesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CentersUpdateToOneWithWhereWithoutBranchesInput, Prisma.CentersUpdateWithoutBranchesInput>, Prisma.CentersUncheckedUpdateWithoutBranchesInput>
 }
 
-export type CentersCreateWithoutBranchesInput = {
+export type CentersCreateWithoutCreatorsInput = {
   name: string
-  phone: string
-  password: string
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
+  branches?: Prisma.BranchesCreateNestedManyWithoutCenterInput
+}
+
+export type CentersUncheckedCreateWithoutCreatorsInput = {
+  id?: number
+  name: string
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  branches?: Prisma.BranchesUncheckedCreateNestedManyWithoutCenterInput
+}
+
+export type CentersCreateOrConnectWithoutCreatorsInput = {
+  where: Prisma.CentersWhereUniqueInput
+  create: Prisma.XOR<Prisma.CentersCreateWithoutCreatorsInput, Prisma.CentersUncheckedCreateWithoutCreatorsInput>
+}
+
+export type CentersUpsertWithoutCreatorsInput = {
+  update: Prisma.XOR<Prisma.CentersUpdateWithoutCreatorsInput, Prisma.CentersUncheckedUpdateWithoutCreatorsInput>
+  create: Prisma.XOR<Prisma.CentersCreateWithoutCreatorsInput, Prisma.CentersUncheckedCreateWithoutCreatorsInput>
+  where?: Prisma.CentersWhereInput
+}
+
+export type CentersUpdateToOneWithWhereWithoutCreatorsInput = {
+  where?: Prisma.CentersWhereInput
+  data: Prisma.XOR<Prisma.CentersUpdateWithoutCreatorsInput, Prisma.CentersUncheckedUpdateWithoutCreatorsInput>
+}
+
+export type CentersUpdateWithoutCreatorsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchesUpdateManyWithoutCenterNestedInput
+}
+
+export type CentersUncheckedUpdateWithoutCreatorsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchesUncheckedUpdateManyWithoutCenterNestedInput
+}
+
+export type CentersCreateWithoutBranchesInput = {
+  name: string
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  creators?: Prisma.CreatorsCreateNestedManyWithoutCenterInput
 }
 
 export type CentersUncheckedCreateWithoutBranchesInput = {
   id?: number
   name: string
-  phone: string
-  password: string
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
+  creators?: Prisma.CreatorsUncheckedCreateNestedManyWithoutCenterInput
 }
 
 export type CentersCreateOrConnectWithoutBranchesInput = {
@@ -473,21 +498,19 @@ export type CentersUpdateToOneWithWhereWithoutBranchesInput = {
 
 export type CentersUpdateWithoutBranchesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creators?: Prisma.CreatorsUpdateManyWithoutCenterNestedInput
 }
 
 export type CentersUncheckedUpdateWithoutBranchesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creators?: Prisma.CreatorsUncheckedUpdateManyWithoutCenterNestedInput
 }
 
 
@@ -497,10 +520,12 @@ export type CentersUncheckedUpdateWithoutBranchesInput = {
 
 export type CentersCountOutputType = {
   branches: number
+  creators: number
 }
 
 export type CentersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branches?: boolean | CentersCountOutputTypeCountBranchesArgs
+  creators?: boolean | CentersCountOutputTypeCountCreatorsArgs
 }
 
 /**
@@ -520,24 +545,28 @@ export type CentersCountOutputTypeCountBranchesArgs<ExtArgs extends runtime.Type
   where?: Prisma.BranchesWhereInput
 }
 
+/**
+ * CentersCountOutputType without action
+ */
+export type CentersCountOutputTypeCountCreatorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreatorsWhereInput
+}
+
 
 export type CentersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  phone?: boolean
-  password?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
   branches?: boolean | Prisma.Centers$branchesArgs<ExtArgs>
+  creators?: boolean | Prisma.Centers$creatorsArgs<ExtArgs>
   _count?: boolean | Prisma.CentersCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["centers"]>
 
 export type CentersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  phone?: boolean
-  password?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -546,8 +575,6 @@ export type CentersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type CentersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
-  phone?: boolean
-  password?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
@@ -556,16 +583,15 @@ export type CentersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type CentersSelectScalar = {
   id?: boolean
   name?: boolean
-  phone?: boolean
-  password?: boolean
   status?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type CentersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "phone" | "password" | "status" | "created_at" | "updated_at", ExtArgs["result"]["centers"]>
+export type CentersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "status" | "created_at" | "updated_at", ExtArgs["result"]["centers"]>
 export type CentersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branches?: boolean | Prisma.Centers$branchesArgs<ExtArgs>
+  creators?: boolean | Prisma.Centers$creatorsArgs<ExtArgs>
   _count?: boolean | Prisma.CentersCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CentersIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -575,12 +601,11 @@ export type $CentersPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Centers"
   objects: {
     branches: Prisma.$BranchesPayload<ExtArgs>[]
+    creators: Prisma.$CreatorsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
-    phone: string
-    password: string
     status: $Enums.Status
     created_at: Date
     updated_at: Date
@@ -979,6 +1004,7 @@ readonly fields: CentersFieldRefs;
 export interface Prisma__CentersClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   branches<T extends Prisma.Centers$branchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Centers$branchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BranchesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creators<T extends Prisma.Centers$creatorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Centers$creatorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreatorsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1010,8 +1036,6 @@ export interface Prisma__CentersClient<T, Null = never, ExtArgs extends runtime.
 export interface CentersFieldRefs {
   readonly id: Prisma.FieldRef<"Centers", 'Int'>
   readonly name: Prisma.FieldRef<"Centers", 'String'>
-  readonly phone: Prisma.FieldRef<"Centers", 'String'>
-  readonly password: Prisma.FieldRef<"Centers", 'String'>
   readonly status: Prisma.FieldRef<"Centers", 'Status'>
   readonly created_at: Prisma.FieldRef<"Centers", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"Centers", 'DateTime'>
@@ -1429,6 +1453,30 @@ export type Centers$branchesArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.BranchesScalarFieldEnum | Prisma.BranchesScalarFieldEnum[]
+}
+
+/**
+ * Centers.creators
+ */
+export type Centers$creatorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Creators
+   */
+  select?: Prisma.CreatorsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Creators
+   */
+  omit?: Prisma.CreatorsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreatorsInclude<ExtArgs> | null
+  where?: Prisma.CreatorsWhereInput
+  orderBy?: Prisma.CreatorsOrderByWithRelationInput | Prisma.CreatorsOrderByWithRelationInput[]
+  cursor?: Prisma.CreatorsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreatorsScalarFieldEnum | Prisma.CreatorsScalarFieldEnum[]
 }
 
 /**
