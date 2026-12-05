@@ -11,10 +11,10 @@ export class AuthController {
         return this.authService.login(payload)
     }
 
-    // @Post("login/creator")
-    // async loginCreator(@Body() payload: LoginDto) {
-    //     return this.authService.loginCreator(payload)
-    // }
+    @Post("login/creator")
+    async loginCreator(@Body() payload: LoginDto) {
+        return this.authService.loginCreator(payload)
+    }
 
 
 }

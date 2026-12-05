@@ -5,11 +5,13 @@ import { AuthGuard } from '../../common/guards/auth-guard';
 import { RoleGuard } from '../../common/guards/role-guard';
 import { Roles } from '../../generated/prisma/enums';
 import { RolesGuard } from '../../common/decorators/roles';
-import { ApiOperation } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 
+@ApiBearerAuth()
 @Controller('creators')
 export class CreatorsController {
     constructor(private readonly creatorsService: CreatorsService) { }
+    
     @ApiOperation({
         summary: `${Roles.superadmin}`
     })

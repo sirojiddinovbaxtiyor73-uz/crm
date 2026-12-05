@@ -70,8 +70,8 @@ model Creators {
 model Branches {
   id         Int        @id @default(autoincrement())
   center_id  Int
-  name       String     @unique
-  phone      String     @unique
+  name       String     
+  phone      String     
   addres     String
   status     Status     @default(active)
   created_at DateTime   @default(now())
@@ -83,6 +83,9 @@ model Branches {
   groups     Groups[]
   students   Students[]
   staffs     Staff[]
+
+  @@unique([center_id,name])
+  @@unique([phone,name])
 }
 
 model Staff {
