@@ -297,6 +297,7 @@ export type StaffOrderByWithRelationInput = {
 
 export type StaffWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  branch_id_phone?: Prisma.StaffBranch_idPhoneCompoundUniqueInput
   AND?: Prisma.StaffWhereInput | Prisma.StaffWhereInput[]
   OR?: Prisma.StaffWhereInput[]
   NOT?: Prisma.StaffWhereInput | Prisma.StaffWhereInput[]
@@ -312,7 +313,7 @@ export type StaffWhereUniqueInput = Prisma.AtLeast<{
   created_at?: Prisma.DateTimeFilter<"Staff"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Staff"> | Date | string
   branch?: Prisma.XOR<Prisma.BranchesNullableScalarRelationFilter, Prisma.BranchesWhereInput> | null
-}, "id">
+}, "id" | "branch_id_phone">
 
 export type StaffOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -461,6 +462,11 @@ export type StaffListRelationFilter = {
 
 export type StaffOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type StaffBranch_idPhoneCompoundUniqueInput = {
+  branch_id: number
+  phone: string
 }
 
 export type StaffCountOrderByAggregateInput = {

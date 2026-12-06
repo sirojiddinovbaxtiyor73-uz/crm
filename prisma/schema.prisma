@@ -103,6 +103,8 @@ model Staff {
   updated_at DateTime @updatedAt
 
   branch Branches? @relation(fields: [branch_id], references: [id])
+
+  @@unique([branch_id,phone])
 }
 
 model Rooms {

@@ -273,12 +273,14 @@ export type BranchesOrderByWithRelationInput = {
 
 export type BranchesWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  name?: string
-  phone?: string
+  center_id_name?: Prisma.BranchesCenter_idNameCompoundUniqueInput
+  phone_name?: Prisma.BranchesPhoneNameCompoundUniqueInput
   AND?: Prisma.BranchesWhereInput | Prisma.BranchesWhereInput[]
   OR?: Prisma.BranchesWhereInput[]
   NOT?: Prisma.BranchesWhereInput | Prisma.BranchesWhereInput[]
   center_id?: Prisma.IntFilter<"Branches"> | number
+  name?: Prisma.StringFilter<"Branches"> | string
+  phone?: Prisma.StringFilter<"Branches"> | string
   addres?: Prisma.StringFilter<"Branches"> | string
   status?: Prisma.EnumStatusFilter<"Branches"> | $Enums.Status
   created_at?: Prisma.DateTimeFilter<"Branches"> | Date | string
@@ -290,7 +292,7 @@ export type BranchesWhereUniqueInput = Prisma.AtLeast<{
   groups?: Prisma.GroupsListRelationFilter
   students?: Prisma.StudentsListRelationFilter
   staffs?: Prisma.StaffListRelationFilter
-}, "id" | "name" | "phone">
+}, "id" | "center_id_name" | "phone_name">
 
 export type BranchesOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -427,6 +429,16 @@ export type BranchesListRelationFilter = {
 
 export type BranchesOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type BranchesCenter_idNameCompoundUniqueInput = {
+  center_id: number
+  name: string
+}
+
+export type BranchesPhoneNameCompoundUniqueInput = {
+  phone: string
+  name: string
 }
 
 export type BranchesCountOrderByAggregateInput = {

@@ -7,6 +7,8 @@ import { BranchesModule } from './modules/branches/branches.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { CreatorsModule } from './modules/creators/creators.module';
 import { RoomsModule } from './modules/rooms/rooms.module';
+import { CoursesModule } from './modules/courses/courses.module';
+import { StaffModule } from './modules/staff/staff.module';
 
 @Module({
   imports: [
@@ -19,7 +21,9 @@ import { RoomsModule } from './modules/rooms/rooms.module';
     CentersModule,
     BranchesModule,
     CreatorsModule,
-    RoomsModule
+    RoomsModule,
+    CoursesModule,
+    StaffModule
   ],
 
 })
