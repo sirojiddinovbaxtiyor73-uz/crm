@@ -24,7 +24,7 @@ export class CreateCourseDto {
     @IsString()
     description!: string
 
-    @ApiProperty({ type: [Number], example: [1] })
+    @ApiProperty({ type: [Number], example: [1,2] })
     @IsArray()
     @ArrayNotEmpty()
     @Type(() => Number)

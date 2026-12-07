@@ -9,11 +9,18 @@ import { CreatorsModule } from './modules/creators/creators.module';
 import { RoomsModule } from './modules/rooms/rooms.module';
 import { CoursesModule } from './modules/courses/courses.module';
 import { StaffModule } from './modules/staff/staff.module';
+import { ServeStaticModule } from '@nestjs/serve-static';
+import { join } from 'path';
+import { TeachersModule } from './modules/teachers/teachers.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true
+    }),
+    ServeStaticModule.forRoot({
+      rootPath: join(process.cwd(), "uploads"),
+      serveRoot: "/uploads"
     }),
     PrismaModule,
     SeederModule,
@@ -23,7 +30,8 @@ import { StaffModule } from './modules/staff/staff.module';
     CreatorsModule,
     RoomsModule,
     CoursesModule,
-    StaffModule
+    StaffModule,
+    TeachersModule
   ],
 
 })

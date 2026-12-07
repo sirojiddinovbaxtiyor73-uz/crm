@@ -62,7 +62,8 @@ model Creators {
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
 
-  center Centers @relation(fields: [center_id], references: [id])
+  center   Centers    @relation(fields: [center_id], references: [id])
+  teachers Teachers[]
 
   @@unique([center_id])
 }
@@ -70,8 +71,8 @@ model Creators {
 model Branches {
   id         Int        @id @default(autoincrement())
   center_id  Int
-  name       String     
-  phone      String     
+  name       String
+  phone      String
   addres     String
   status     Status     @default(active)
   created_at DateTime   @default(now())
@@ -84,8 +85,8 @@ model Branches {
   students   Students[]
   staffs     Staff[]
 
-  @@unique([center_id,name])
-  @@unique([phone,name])
+  @@unique([center_id, name])
+  @@unique([phone, name])
 }
 
 model Staff {
@@ -104,7 +105,9 @@ model Staff {
 
   branch Branches? @relation(fields: [branch_id], references: [id])
 
-  @@unique([branch_id,phone])
+  groups Groups[]
+
+  @@unique([branch_id, phone])
 }
 
 model Rooms {
@@ -143,6 +146,7 @@ model Courses {
 model Teachers {
   id         Int      @id @default(autoincrement())
   branch_id  Int
+  created_by Int
   phone      String
   email      String
   fullname   String
@@ -155,7 +159,9 @@ model Teachers {
   updated_at DateTime @updatedAt
 
   branch         Branches        @relation(fields: [branch_id], references: [id])
+  staff          Creators        @relation(fields: [created_by], references: [id])
   teachersGroups TeachersGroup[]
+  staffId        Int?
 
   @@unique([branch_id, phone])
 }
@@ -163,6 +169,7 @@ model Teachers {
 model Groups {
   id         Int        @id @default(autoincrement())
   name       String
+  created_by Int
   branch_id  Int
   course_id  Int
   room_id    Int
@@ -173,9 +180,11 @@ model Groups {
   created_at DateTime   @default(now())
   updated_at DateTime   @updatedAt
 
-  branch         Branches        @relation(fields: [branch_id], references: [id])
-  course         Courses         @relation(fields: [course_id], references: [id])
-  room           Rooms           @relation(fields: [room_id], references: [id])
+  branch Branches @relation(fields: [branch_id], references: [id])
+  course Courses  @relation(fields: [course_id], references: [id])
+  room   Rooms    @relation(fields: [room_id], references: [id])
+  staff  Staff    @relation(fields: [created_by], references: [id])
+
   teachersGroups TeachersGroup[]
   groupStudents  GroupStudents[]
 

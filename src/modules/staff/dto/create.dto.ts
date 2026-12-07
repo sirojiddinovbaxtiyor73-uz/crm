@@ -1,5 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsDateString, IsEmail, IsEnum, IsNumber, IsPhoneNumber, IsString, IsStrongPassword } from "class-validator";
+import { Type } from "class-transformer";
+import { IsDateString, IsEmail, IsEnum, IsInt, IsPhoneNumber, IsString, MinLength } from "class-validator";
 import { Roles } from "../../../generated/prisma/enums";
 
 export class CreateStaffDto {
@@ -8,11 +9,11 @@ export class CreateStaffDto {
     @IsString()
     fullname!: string;
 
-    @ApiProperty()
+    @ApiProperty({ enum: Roles })
     @IsEnum(Roles)
     role!: Roles;
 
-    @ApiProperty()
+    @ApiProperty({ example: "+998901234567" })
     @IsPhoneNumber("UZ")
     phone!: string;
 
@@ -22,15 +23,15 @@ export class CreateStaffDto {
 
     @ApiProperty({ example: "2000-10-10" })
     @IsDateString()
-    birthdate!: Date;
+    birthdate!: string;
 
     @ApiProperty()
     @IsString()
+    @MinLength(6)
     password!: string;
 
-    @ApiProperty()
-    @IsNumber()
+    @ApiProperty({ example: 1 })
+    @Type(() => Number)
+    @IsInt()
     branch_id!: number;
-
-
 }

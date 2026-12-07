@@ -1370,6 +1370,7 @@ export type CoursesScalarFieldEnum = (typeof CoursesScalarFieldEnum)[keyof typeo
 export const TeachersScalarFieldEnum = {
   id: 'id',
   branch_id: 'branch_id',
+  created_by: 'created_by',
   phone: 'phone',
   email: 'email',
   fullname: 'fullname',
@@ -1379,7 +1380,8 @@ export const TeachersScalarFieldEnum = {
   status: 'status',
   photo: 'photo',
   created_at: 'created_at',
-  updated_at: 'updated_at'
+  updated_at: 'updated_at',
+  staffId: 'staffId'
 } as const
 
 export type TeachersScalarFieldEnum = (typeof TeachersScalarFieldEnum)[keyof typeof TeachersScalarFieldEnum]
@@ -1388,6 +1390,7 @@ export type TeachersScalarFieldEnum = (typeof TeachersScalarFieldEnum)[keyof typ
 export const GroupsScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  created_by: 'created_by',
   branch_id: 'branch_id',
   course_id: 'course_id',
   room_id: 'room_id',

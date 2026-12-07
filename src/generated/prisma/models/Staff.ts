@@ -277,6 +277,7 @@ export type StaffWhereInput = {
   created_at?: Prisma.DateTimeFilter<"Staff"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Staff"> | Date | string
   branch?: Prisma.XOR<Prisma.BranchesNullableScalarRelationFilter, Prisma.BranchesWhereInput> | null
+  groups?: Prisma.GroupsListRelationFilter
 }
 
 export type StaffOrderByWithRelationInput = {
@@ -293,6 +294,7 @@ export type StaffOrderByWithRelationInput = {
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   branch?: Prisma.BranchesOrderByWithRelationInput
+  groups?: Prisma.GroupsOrderByRelationAggregateInput
 }
 
 export type StaffWhereUniqueInput = Prisma.AtLeast<{
@@ -313,6 +315,7 @@ export type StaffWhereUniqueInput = Prisma.AtLeast<{
   created_at?: Prisma.DateTimeFilter<"Staff"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Staff"> | Date | string
   branch?: Prisma.XOR<Prisma.BranchesNullableScalarRelationFilter, Prisma.BranchesWhereInput> | null
+  groups?: Prisma.GroupsListRelationFilter
 }, "id" | "branch_id_phone">
 
 export type StaffOrderByWithAggregationInput = {
@@ -365,6 +368,7 @@ export type StaffCreateInput = {
   created_at?: Date | string
   updated_at?: Date | string
   branch?: Prisma.BranchesCreateNestedOneWithoutStaffsInput
+  groups?: Prisma.GroupsCreateNestedManyWithoutStaffInput
 }
 
 export type StaffUncheckedCreateInput = {
@@ -380,6 +384,7 @@ export type StaffUncheckedCreateInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
+  groups?: Prisma.GroupsUncheckedCreateNestedManyWithoutStaffInput
 }
 
 export type StaffUpdateInput = {
@@ -394,6 +399,7 @@ export type StaffUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchesUpdateOneWithoutStaffsNestedInput
+  groups?: Prisma.GroupsUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffUncheckedUpdateInput = {
@@ -409,6 +415,7 @@ export type StaffUncheckedUpdateInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  groups?: Prisma.GroupsUncheckedUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffCreateManyInput = {
@@ -524,6 +531,11 @@ export type StaffSumOrderByAggregateInput = {
   branch_id?: Prisma.SortOrder
 }
 
+export type StaffScalarRelationFilter = {
+  is?: Prisma.StaffWhereInput
+  isNot?: Prisma.StaffWhereInput
+}
+
 export type StaffCreateNestedManyWithoutBranchInput = {
   create?: Prisma.XOR<Prisma.StaffCreateWithoutBranchInput, Prisma.StaffUncheckedCreateWithoutBranchInput> | Prisma.StaffCreateWithoutBranchInput[] | Prisma.StaffUncheckedCreateWithoutBranchInput[]
   connectOrCreate?: Prisma.StaffCreateOrConnectWithoutBranchInput | Prisma.StaffCreateOrConnectWithoutBranchInput[]
@@ -578,6 +590,20 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type StaffCreateNestedOneWithoutGroupsInput = {
+  create?: Prisma.XOR<Prisma.StaffCreateWithoutGroupsInput, Prisma.StaffUncheckedCreateWithoutGroupsInput>
+  connectOrCreate?: Prisma.StaffCreateOrConnectWithoutGroupsInput
+  connect?: Prisma.StaffWhereUniqueInput
+}
+
+export type StaffUpdateOneRequiredWithoutGroupsNestedInput = {
+  create?: Prisma.XOR<Prisma.StaffCreateWithoutGroupsInput, Prisma.StaffUncheckedCreateWithoutGroupsInput>
+  connectOrCreate?: Prisma.StaffCreateOrConnectWithoutGroupsInput
+  upsert?: Prisma.StaffUpsertWithoutGroupsInput
+  connect?: Prisma.StaffWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StaffUpdateToOneWithWhereWithoutGroupsInput, Prisma.StaffUpdateWithoutGroupsInput>, Prisma.StaffUncheckedUpdateWithoutGroupsInput>
+}
+
 export type StaffCreateWithoutBranchInput = {
   fullname: string
   role: $Enums.Roles
@@ -589,6 +615,7 @@ export type StaffCreateWithoutBranchInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
+  groups?: Prisma.GroupsCreateNestedManyWithoutStaffInput
 }
 
 export type StaffUncheckedCreateWithoutBranchInput = {
@@ -603,6 +630,7 @@ export type StaffUncheckedCreateWithoutBranchInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
+  groups?: Prisma.GroupsUncheckedCreateNestedManyWithoutStaffInput
 }
 
 export type StaffCreateOrConnectWithoutBranchInput = {
@@ -649,6 +677,80 @@ export type StaffScalarWhereInput = {
   updated_at?: Prisma.DateTimeFilter<"Staff"> | Date | string
 }
 
+export type StaffCreateWithoutGroupsInput = {
+  fullname: string
+  role: $Enums.Roles
+  phone: string
+  email: string
+  birthdate: Date | string
+  photo?: string | null
+  password: string
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  branch?: Prisma.BranchesCreateNestedOneWithoutStaffsInput
+}
+
+export type StaffUncheckedCreateWithoutGroupsInput = {
+  id?: number
+  branch_id?: number | null
+  fullname: string
+  role: $Enums.Roles
+  phone: string
+  email: string
+  birthdate: Date | string
+  photo?: string | null
+  password: string
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type StaffCreateOrConnectWithoutGroupsInput = {
+  where: Prisma.StaffWhereUniqueInput
+  create: Prisma.XOR<Prisma.StaffCreateWithoutGroupsInput, Prisma.StaffUncheckedCreateWithoutGroupsInput>
+}
+
+export type StaffUpsertWithoutGroupsInput = {
+  update: Prisma.XOR<Prisma.StaffUpdateWithoutGroupsInput, Prisma.StaffUncheckedUpdateWithoutGroupsInput>
+  create: Prisma.XOR<Prisma.StaffCreateWithoutGroupsInput, Prisma.StaffUncheckedCreateWithoutGroupsInput>
+  where?: Prisma.StaffWhereInput
+}
+
+export type StaffUpdateToOneWithWhereWithoutGroupsInput = {
+  where?: Prisma.StaffWhereInput
+  data: Prisma.XOR<Prisma.StaffUpdateWithoutGroupsInput, Prisma.StaffUncheckedUpdateWithoutGroupsInput>
+}
+
+export type StaffUpdateWithoutGroupsInput = {
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  birthdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branch?: Prisma.BranchesUpdateOneWithoutStaffsNestedInput
+}
+
+export type StaffUncheckedUpdateWithoutGroupsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  branch_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  birthdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type StaffCreateManyBranchInput = {
   id?: number
   fullname: string
@@ -674,6 +776,7 @@ export type StaffUpdateWithoutBranchInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  groups?: Prisma.GroupsUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffUncheckedUpdateWithoutBranchInput = {
@@ -688,6 +791,7 @@ export type StaffUncheckedUpdateWithoutBranchInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  groups?: Prisma.GroupsUncheckedUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffUncheckedUpdateManyWithoutBranchInput = {
@@ -705,6 +809,35 @@ export type StaffUncheckedUpdateManyWithoutBranchInput = {
 }
 
 
+/**
+ * Count Type StaffCountOutputType
+ */
+
+export type StaffCountOutputType = {
+  groups: number
+}
+
+export type StaffCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  groups?: boolean | StaffCountOutputTypeCountGroupsArgs
+}
+
+/**
+ * StaffCountOutputType without action
+ */
+export type StaffCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffCountOutputType
+   */
+  select?: Prisma.StaffCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * StaffCountOutputType without action
+ */
+export type StaffCountOutputTypeCountGroupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GroupsWhereInput
+}
+
 
 export type StaffSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -720,6 +853,8 @@ export type StaffSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   created_at?: boolean
   updated_at?: boolean
   branch?: boolean | Prisma.Staff$branchArgs<ExtArgs>
+  groups?: boolean | Prisma.Staff$groupsArgs<ExtArgs>
+  _count?: boolean | Prisma.StaffCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["staff"]>
 
 export type StaffSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -772,6 +907,8 @@ export type StaffSelectScalar = {
 export type StaffOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "branch_id" | "fullname" | "role" | "phone" | "email" | "birthdate" | "photo" | "password" | "status" | "created_at" | "updated_at", ExtArgs["result"]["staff"]>
 export type StaffInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.Staff$branchArgs<ExtArgs>
+  groups?: boolean | Prisma.Staff$groupsArgs<ExtArgs>
+  _count?: boolean | Prisma.StaffCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StaffIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branch?: boolean | Prisma.Staff$branchArgs<ExtArgs>
@@ -784,6 +921,7 @@ export type $StaffPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name: "Staff"
   objects: {
     branch: Prisma.$BranchesPayload<ExtArgs> | null
+    groups: Prisma.$GroupsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1193,6 +1331,7 @@ readonly fields: StaffFieldRefs;
 export interface Prisma__StaffClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   branch<T extends Prisma.Staff$branchArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Staff$branchArgs<ExtArgs>>): Prisma.Prisma__BranchesClient<runtime.Types.Result.GetResult<Prisma.$BranchesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  groups<T extends Prisma.Staff$groupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Staff$groupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1651,6 +1790,30 @@ export type Staff$branchArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   include?: Prisma.BranchesInclude<ExtArgs> | null
   where?: Prisma.BranchesWhereInput
+}
+
+/**
+ * Staff.groups
+ */
+export type Staff$groupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Groups
+   */
+  select?: Prisma.GroupsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Groups
+   */
+  omit?: Prisma.GroupsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GroupsInclude<ExtArgs> | null
+  where?: Prisma.GroupsWhereInput
+  orderBy?: Prisma.GroupsOrderByWithRelationInput | Prisma.GroupsOrderByWithRelationInput[]
+  cursor?: Prisma.GroupsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GroupsScalarFieldEnum | Prisma.GroupsScalarFieldEnum[]
 }
 
 /**

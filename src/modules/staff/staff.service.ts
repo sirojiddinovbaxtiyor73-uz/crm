@@ -2,6 +2,8 @@ import { ConflictException, ForbiddenException, Injectable } from '@nestjs/commo
 import { PrismaService } from '../../core/database/prisma.service';
 import { CreateStaffDto } from './dto/create.dto';
 import * as argon from "argon2"
+import { unlink } from 'fs/promises';
+import { join } from 'path';
 
 type UserType = { branch_id: number, center_id: number }
 
@@ -28,6 +30,11 @@ export class StaffService {
         }
     }
 
+    private async removeFile(filename?: string) {
+        if (!filename) return
+        await unlink(join(process.cwd(), "uploads", "staff", filename)).catch(() => { })
+    }
+
     async getStaff(branchId: number, user: UserType) {
         await this.checkBranch(user, branchId)
         const staff = await this.prisma.staff.findMany({
@@ -52,34 +59,39 @@ export class StaffService {
         }
     }
 
-    async createStaff(payload: CreateStaffDto, user: UserType) {
+    async createStaff(payload: CreateStaffDto, user: UserType, photo?: string) {
+        try {
+            await this.checkBranch(user, payload.branch_id)
 
-        await this.checkBranch(user, payload.branch_id)
+            const existStaff = await this.prisma.staff.findFirst({
+                where: {
+                    phone: payload.phone,
+                    branch_id: payload.branch_id
+                }
+            })
 
-        const existStaff = await this.prisma.staff.findFirst({
-            where: {
-                phone: payload.phone,
-                branch_id: payload.branch_id
+            if (existStaff) {
+                throw new ConflictException("Staff already exist in this branch")
             }
-        })
 
-        if (existStaff) {
-            throw new ConflictException("Staff already exist in this branch")
-        }
+            const hashPass = await argon.hash(payload.password)
 
-        const hashPass = await argon.hash(payload.password)
+            await this.prisma.staff.create({
+                data: {
+                    ...payload,
+                    birthdate: new Date(payload.birthdate),
+                    password: hashPass,
+                    photo: photo ? `/uploads/staff/${photo}` : null
+                }
+            })
 
-        await this.prisma.staff.create({
-            data: {
-                ...payload,
-                birthdate: new Date(payload.birthdate),
-                password: hashPass
+            return {
+                success: true,
+                message: "Staff created!"
             }
-        })
-
-        return {
-            success: true,
-            message: "Staff created!"
+        } catch (error) {
+            await this.removeFile(photo)
+            throw error
         }
     }
 }

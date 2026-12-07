@@ -253,6 +253,7 @@ export type CreatorsWhereInput = {
   created_at?: Prisma.DateTimeFilter<"Creators"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Creators"> | Date | string
   center?: Prisma.XOR<Prisma.CentersScalarRelationFilter, Prisma.CentersWhereInput>
+  teachers?: Prisma.TeachersListRelationFilter
 }
 
 export type CreatorsOrderByWithRelationInput = {
@@ -266,6 +267,7 @@ export type CreatorsOrderByWithRelationInput = {
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   center?: Prisma.CentersOrderByWithRelationInput
+  teachers?: Prisma.TeachersOrderByRelationAggregateInput
 }
 
 export type CreatorsWhereUniqueInput = Prisma.AtLeast<{
@@ -282,6 +284,7 @@ export type CreatorsWhereUniqueInput = Prisma.AtLeast<{
   created_at?: Prisma.DateTimeFilter<"Creators"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Creators"> | Date | string
   center?: Prisma.XOR<Prisma.CentersScalarRelationFilter, Prisma.CentersWhereInput>
+  teachers?: Prisma.TeachersListRelationFilter
 }, "id" | "phone" | "center_id">
 
 export type CreatorsOrderByWithAggregationInput = {
@@ -325,6 +328,7 @@ export type CreatorsCreateInput = {
   created_at?: Date | string
   updated_at?: Date | string
   center: Prisma.CentersCreateNestedOneWithoutCreatorsInput
+  teachers?: Prisma.TeachersCreateNestedManyWithoutStaffInput
 }
 
 export type CreatorsUncheckedCreateInput = {
@@ -337,6 +341,7 @@ export type CreatorsUncheckedCreateInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
+  teachers?: Prisma.TeachersUncheckedCreateNestedManyWithoutStaffInput
 }
 
 export type CreatorsUpdateInput = {
@@ -348,6 +353,7 @@ export type CreatorsUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   center?: Prisma.CentersUpdateOneRequiredWithoutCreatorsNestedInput
+  teachers?: Prisma.TeachersUpdateManyWithoutStaffNestedInput
 }
 
 export type CreatorsUncheckedUpdateInput = {
@@ -360,6 +366,7 @@ export type CreatorsUncheckedUpdateInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teachers?: Prisma.TeachersUncheckedUpdateManyWithoutStaffNestedInput
 }
 
 export type CreatorsCreateManyInput = {
@@ -452,6 +459,11 @@ export type CreatorsSumOrderByAggregateInput = {
   center_id?: Prisma.SortOrder
 }
 
+export type CreatorsScalarRelationFilter = {
+  is?: Prisma.CreatorsWhereInput
+  isNot?: Prisma.CreatorsWhereInput
+}
+
 export type CreatorsCreateNestedManyWithoutCenterInput = {
   create?: Prisma.XOR<Prisma.CreatorsCreateWithoutCenterInput, Prisma.CreatorsUncheckedCreateWithoutCenterInput> | Prisma.CreatorsCreateWithoutCenterInput[] | Prisma.CreatorsUncheckedCreateWithoutCenterInput[]
   connectOrCreate?: Prisma.CreatorsCreateOrConnectWithoutCenterInput | Prisma.CreatorsCreateOrConnectWithoutCenterInput[]
@@ -498,6 +510,20 @@ export type EnumRolesFieldUpdateOperationsInput = {
   set?: $Enums.Roles
 }
 
+export type CreatorsCreateNestedOneWithoutTeachersInput = {
+  create?: Prisma.XOR<Prisma.CreatorsCreateWithoutTeachersInput, Prisma.CreatorsUncheckedCreateWithoutTeachersInput>
+  connectOrCreate?: Prisma.CreatorsCreateOrConnectWithoutTeachersInput
+  connect?: Prisma.CreatorsWhereUniqueInput
+}
+
+export type CreatorsUpdateOneRequiredWithoutTeachersNestedInput = {
+  create?: Prisma.XOR<Prisma.CreatorsCreateWithoutTeachersInput, Prisma.CreatorsUncheckedCreateWithoutTeachersInput>
+  connectOrCreate?: Prisma.CreatorsCreateOrConnectWithoutTeachersInput
+  upsert?: Prisma.CreatorsUpsertWithoutTeachersInput
+  connect?: Prisma.CreatorsWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CreatorsUpdateToOneWithWhereWithoutTeachersInput, Prisma.CreatorsUpdateWithoutTeachersInput>, Prisma.CreatorsUncheckedUpdateWithoutTeachersInput>
+}
+
 export type CreatorsCreateWithoutCenterInput = {
   fullname: string
   phone: string
@@ -506,6 +532,7 @@ export type CreatorsCreateWithoutCenterInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
+  teachers?: Prisma.TeachersCreateNestedManyWithoutStaffInput
 }
 
 export type CreatorsUncheckedCreateWithoutCenterInput = {
@@ -517,6 +544,7 @@ export type CreatorsUncheckedCreateWithoutCenterInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
+  teachers?: Prisma.TeachersUncheckedCreateNestedManyWithoutStaffInput
 }
 
 export type CreatorsCreateOrConnectWithoutCenterInput = {
@@ -560,6 +588,68 @@ export type CreatorsScalarWhereInput = {
   updated_at?: Prisma.DateTimeFilter<"Creators"> | Date | string
 }
 
+export type CreatorsCreateWithoutTeachersInput = {
+  fullname: string
+  phone: string
+  role?: $Enums.Roles
+  password: string
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+  center: Prisma.CentersCreateNestedOneWithoutCreatorsInput
+}
+
+export type CreatorsUncheckedCreateWithoutTeachersInput = {
+  id?: number
+  fullname: string
+  phone: string
+  role?: $Enums.Roles
+  password: string
+  center_id: number
+  status?: $Enums.Status
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type CreatorsCreateOrConnectWithoutTeachersInput = {
+  where: Prisma.CreatorsWhereUniqueInput
+  create: Prisma.XOR<Prisma.CreatorsCreateWithoutTeachersInput, Prisma.CreatorsUncheckedCreateWithoutTeachersInput>
+}
+
+export type CreatorsUpsertWithoutTeachersInput = {
+  update: Prisma.XOR<Prisma.CreatorsUpdateWithoutTeachersInput, Prisma.CreatorsUncheckedUpdateWithoutTeachersInput>
+  create: Prisma.XOR<Prisma.CreatorsCreateWithoutTeachersInput, Prisma.CreatorsUncheckedCreateWithoutTeachersInput>
+  where?: Prisma.CreatorsWhereInput
+}
+
+export type CreatorsUpdateToOneWithWhereWithoutTeachersInput = {
+  where?: Prisma.CreatorsWhereInput
+  data: Prisma.XOR<Prisma.CreatorsUpdateWithoutTeachersInput, Prisma.CreatorsUncheckedUpdateWithoutTeachersInput>
+}
+
+export type CreatorsUpdateWithoutTeachersInput = {
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  center?: Prisma.CentersUpdateOneRequiredWithoutCreatorsNestedInput
+}
+
+export type CreatorsUncheckedUpdateWithoutTeachersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  fullname?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  center_id?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type CreatorsCreateManyCenterInput = {
   id?: number
   fullname: string
@@ -579,6 +669,7 @@ export type CreatorsUpdateWithoutCenterInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teachers?: Prisma.TeachersUpdateManyWithoutStaffNestedInput
 }
 
 export type CreatorsUncheckedUpdateWithoutCenterInput = {
@@ -590,6 +681,7 @@ export type CreatorsUncheckedUpdateWithoutCenterInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teachers?: Prisma.TeachersUncheckedUpdateManyWithoutStaffNestedInput
 }
 
 export type CreatorsUncheckedUpdateManyWithoutCenterInput = {
@@ -604,6 +696,35 @@ export type CreatorsUncheckedUpdateManyWithoutCenterInput = {
 }
 
 
+/**
+ * Count Type CreatorsCountOutputType
+ */
+
+export type CreatorsCountOutputType = {
+  teachers: number
+}
+
+export type CreatorsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  teachers?: boolean | CreatorsCountOutputTypeCountTeachersArgs
+}
+
+/**
+ * CreatorsCountOutputType without action
+ */
+export type CreatorsCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreatorsCountOutputType
+   */
+  select?: Prisma.CreatorsCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CreatorsCountOutputType without action
+ */
+export type CreatorsCountOutputTypeCountTeachersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeachersWhereInput
+}
+
 
 export type CreatorsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -616,6 +737,8 @@ export type CreatorsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   created_at?: boolean
   updated_at?: boolean
   center?: boolean | Prisma.CentersDefaultArgs<ExtArgs>
+  teachers?: boolean | Prisma.Creators$teachersArgs<ExtArgs>
+  _count?: boolean | Prisma.CreatorsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["creators"]>
 
 export type CreatorsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -659,6 +782,8 @@ export type CreatorsSelectScalar = {
 export type CreatorsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullname" | "phone" | "role" | "password" | "center_id" | "status" | "created_at" | "updated_at", ExtArgs["result"]["creators"]>
 export type CreatorsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   center?: boolean | Prisma.CentersDefaultArgs<ExtArgs>
+  teachers?: boolean | Prisma.Creators$teachersArgs<ExtArgs>
+  _count?: boolean | Prisma.CreatorsCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CreatorsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   center?: boolean | Prisma.CentersDefaultArgs<ExtArgs>
@@ -671,6 +796,7 @@ export type $CreatorsPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   name: "Creators"
   objects: {
     center: Prisma.$CentersPayload<ExtArgs>
+    teachers: Prisma.$TeachersPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1077,6 +1203,7 @@ readonly fields: CreatorsFieldRefs;
 export interface Prisma__CreatorsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   center<T extends Prisma.CentersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CentersDefaultArgs<ExtArgs>>): Prisma.Prisma__CentersClient<runtime.Types.Result.GetResult<Prisma.$CentersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  teachers<T extends Prisma.Creators$teachersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Creators$teachersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeachersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1513,6 +1640,30 @@ export type CreatorsDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Creators to delete.
    */
   limit?: number
+}
+
+/**
+ * Creators.teachers
+ */
+export type Creators$teachersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Teachers
+   */
+  select?: Prisma.TeachersSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Teachers
+   */
+  omit?: Prisma.TeachersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeachersInclude<ExtArgs> | null
+  where?: Prisma.TeachersWhereInput
+  orderBy?: Prisma.TeachersOrderByWithRelationInput | Prisma.TeachersOrderByWithRelationInput[]
+  cursor?: Prisma.TeachersWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeachersScalarFieldEnum | Prisma.TeachersScalarFieldEnum[]
 }
 
 /**
