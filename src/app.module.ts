@@ -12,6 +12,7 @@ import { StaffModule } from './modules/staff/staff.module';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
 import { TeachersModule } from './modules/teachers/teachers.module';
+import { EmailModule } from './common/email/email.module';
 
 @Module({
   imports: [
@@ -31,7 +32,8 @@ import { TeachersModule } from './modules/teachers/teachers.module';
     RoomsModule,
     CoursesModule,
     StaffModule,
-    TeachersModule
+    TeachersModule,
+    EmailModule
   ],
 
 })

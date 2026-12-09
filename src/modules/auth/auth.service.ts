@@ -3,11 +3,14 @@ import { PrismaService } from '../../core/database/prisma.service';
 import argon from "argon2"
 import { JwtService } from '@nestjs/jwt';
 import { LoginDto } from './dto/login.dto';
+import { ForgetPasswordDto, SendOtpDto } from './dto/forget.password.dto';
+import { EmailService } from '../../common/email/email.service';
 @Injectable()
 export class AuthService {
     constructor(
         private prisma: PrismaService,
-        private jwtServise: JwtService
+        private jwtServise: JwtService,
+        private emailService: EmailService
     ) { }
     async login(payload: LoginDto) {
         const { phone, password } = payload
@@ -56,6 +59,31 @@ export class AuthService {
             message: "You are login",
             role: existCreator.role,
             accessToken: this.jwtServise.sign(existCreator, { secret: process.env.JWT_SECRET })
+        }
+    }
+
+    async passwordChange(payload: ForgetPasswordDto) {
+
+    }
+
+    async sendOtp(payload: SendOtpDto) {
+        let existUser = await this.prisma.staff.findFirst({
+            where: {
+                phone: payload.phone
+            }
+        })
+
+        if (!existUser) {
+            throw new NotFoundException("Staff not found with this phone")
+        }
+
+        let generateOtp = Math.floor(Math.random() * 100000)
+
+        await this.emailService.sendEmail(existUser.email, generateOtp)
+
+        return {
+            success:true,
+            message:`Send otp code to '${existUser.email}' `
         }
     }
 
