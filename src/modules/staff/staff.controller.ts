@@ -72,8 +72,8 @@ export class StaffController {
     )
     async createStaff(
         @Body() payload: CreateStaffDto,
-        @UploadedFile() file: Express.Multer.File,
-        @Req() req: ReqType
+        @Req() req: ReqType,
+        @UploadedFile() file: Express.Multer.File
     ) {
         return this.staffService.createStaff(payload, req.user, file?.filename)
     }

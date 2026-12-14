@@ -211,7 +211,8 @@ export const TeachersGroupScalarFieldEnum = {
   group_id: 'group_id',
   status: 'status',
   created_at: 'created_at',
-  updated_at: 'updated_at'
+  updated_at: 'updated_at',
+  studentIds: 'studentIds'
 } as const
 
 export type TeachersGroupScalarFieldEnum = (typeof TeachersGroupScalarFieldEnum)[keyof typeof TeachersGroupScalarFieldEnum]
@@ -226,6 +227,7 @@ export const StudentsScalarFieldEnum = {
   birthdate: 'birthdate',
   gender: 'gender',
   password: 'password',
+  created_by: 'created_by',
   status: 'status',
   photo: 'photo',
   created_at: 'created_at',

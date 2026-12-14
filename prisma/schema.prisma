@@ -105,7 +105,8 @@ model Staff {
 
   branch Branches? @relation(fields: [branch_id], references: [id])
 
-  groups Groups[]
+  groups   Groups[]
+  students Students[]
 
   @@unique([branch_id, phone])
 }
@@ -199,8 +200,10 @@ model TeachersGroup {
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
 
-  teacher Teachers @relation(fields: [teacher_id], references: [id])
-  group   Groups   @relation(fields: [group_id], references: [id])
+  teacher    Teachers  @relation(fields: [teacher_id], references: [id])
+  group      Groups    @relation(fields: [group_id], references: [id])
+  students   Students? @relation(fields: [studentIds], references: [id])
+  studentIds Int?
 
   @@unique([teacher_id, group_id])
 }
@@ -214,13 +217,17 @@ model Students {
   birthdate  DateTime
   gender     Gender
   password   String
+  created_by Int
   status     Status   @default(active)
   photo      String?
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
 
-  branch        Branches        @relation(fields: [branch_id], references: [id])
-  groupStudents GroupStudents[]
+  branch Branches @relation(fields: [branch_id], references: [id])
+  staff  Staff    @relation(fields: [created_by], references: [id])
+
+  groupStudents  GroupStudents[]
+  teachersGroups TeachersGroup[]
 
   @@unique([branch_id, phone])
 }

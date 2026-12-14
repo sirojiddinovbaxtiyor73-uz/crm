@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger"
-import { IsNotEmpty, IsPhoneNumber, IsString, MinLength } from "class-validator"
+import { IsNotEmpty, IsNumber, IsPhoneNumber, IsString, MinLength } from "class-validator"
 
 export class ForgetPasswordDto {
     @ApiProperty({ example: "+998888902010" })
@@ -12,6 +12,10 @@ export class ForgetPasswordDto {
     @IsNotEmpty()
     @MinLength(6)
     newPassword!: string
+
+    @ApiProperty()
+    @IsNumber()
+    code!: number
 }
 
 export class SendOtpDto {

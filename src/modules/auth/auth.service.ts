@@ -1,16 +1,18 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../core/database/prisma.service';
 import argon from "argon2"
 import { JwtService } from '@nestjs/jwt';
 import { LoginDto } from './dto/login.dto';
 import { ForgetPasswordDto, SendOtpDto } from './dto/forget.password.dto';
 import { EmailService } from '../../common/email/email.service';
+import { RedisService } from '../../common/redis/redis.service';
 @Injectable()
 export class AuthService {
     constructor(
         private prisma: PrismaService,
         private jwtServise: JwtService,
-        private emailService: EmailService
+        private emailService: EmailService,
+        private redisService: RedisService
     ) { }
     async login(payload: LoginDto) {
         const { phone, password } = payload
@@ -64,6 +66,40 @@ export class AuthService {
 
     async passwordChange(payload: ForgetPasswordDto) {
 
+        let existUser = await this.prisma.staff.findFirst({
+            where: {
+                phone: payload.phone
+            }
+        })
+
+        if (!existUser) {
+            throw new NotFoundException()
+        }
+
+        let resOtp = await this.redisService.get(payload.phone)
+
+        if (!resOtp) {
+            throw new BadRequestException("Otp code expired")
+        }
+
+        if (resOtp != payload.code) {
+            throw new BadRequestException("Otp code wrong!")
+        }
+
+        let hashPass = await argon.hash(payload.newPassword)
+
+        await this.prisma.staff.update({
+            data: { password: hashPass },
+            where: { id: existUser.id }
+        })
+
+        await this.redisService.del(payload.phone)
+
+        return {
+            success: true,
+            message: "Password successfully updated!"
+        }
+
     }
 
     async sendOtp(payload: SendOtpDto) {
@@ -74,16 +110,25 @@ export class AuthService {
         })
 
         if (!existUser) {
-            throw new NotFoundException("Staff not found with this phone")
+            throw new NotFoundException()
+        }
+
+
+        let existOtp = await this.redisService.get(payload.phone)
+
+        if (existOtp) {
+            throw new ConflictException("Allaqachon kod yuborilgan")
         }
 
         let generateOtp = Math.floor(Math.random() * 100000)
 
         await this.emailService.sendEmail(existUser.email, generateOtp)
 
+        await this.redisService.set(payload.phone, generateOtp)
+
         return {
-            success:true,
-            message:`Send otp code to '${existUser.email}' `
+            success: true,
+            message: `Send otp code to '${existUser.email}' `
         }
     }
 

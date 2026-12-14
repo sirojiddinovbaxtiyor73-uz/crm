@@ -24,15 +24,11 @@ export class TeachersController {
         summary: ` ${Roles.creator},${Roles.admin}`
     })
     @Get()
-    async getAllTeachers(@Req() req: ReqType){
+    async getAllTeachers(@Req() req: ReqType) {
         return this.teachersService.getAllTeachers(req.user)
     }
 
-
-
-
-    @UseGuards(AuthGuard, RoleGuard)
-    @RolesGuard(Roles.admin, Roles.creator)
+    
     @ApiOperation({
         summary: ` ${Roles.creator}`
     })
@@ -52,9 +48,9 @@ export class TeachersController {
             }
         }
     })
-    @ApiConsumes("multipart/form-data")
     @UseGuards(AuthGuard, RoleGuard)
     @RolesGuard(Roles.admin, Roles.creator)
+    @ApiConsumes("multipart/form-data")
     @Post()
     @UseInterceptors(
         FileInterceptor("photo", {

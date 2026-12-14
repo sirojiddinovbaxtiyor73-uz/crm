@@ -1,4 +1,4 @@
-import { Body, Controller, Post, Put } from '@nestjs/common';
+import { Body, Controller, Patch, Post } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
 import { ForgetPasswordDto, SendOtpDto } from './dto/forget.password.dto';
@@ -22,7 +22,7 @@ export class AuthController {
         return this.authService.sendOtp(payload)
     }
 
-    @Put("forget/password")
+    @Patch("forget/password")
      async passwordChange(@Body() payload : ForgetPasswordDto){
         return this.authService.passwordChange(payload)
     }
