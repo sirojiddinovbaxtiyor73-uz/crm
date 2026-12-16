@@ -15,6 +15,7 @@ import { TeachersModule } from './modules/teachers/teachers.module';
 import { EmailModule } from './common/email/email.module';
 import { RedisModule } from './common/redis/redis.module';
 import { StudentsModule } from './modules/students/students.module';
+import { GroupsModule } from './modules/groups/groups.module';
 
 @Module({
   imports: [
@@ -37,7 +38,8 @@ import { StudentsModule } from './modules/students/students.module';
     TeachersModule,
     EmailModule,
     RedisModule,
-    StudentsModule
+    StudentsModule,
+    GroupsModule
   ],
 
 })
