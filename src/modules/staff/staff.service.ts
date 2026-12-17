@@ -1,9 +1,10 @@
-import { ConflictException, ForbiddenException, Injectable } from '@nestjs/common';
+import { ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../core/database/prisma.service';
 import { CreateStaffDto } from './dto/create.dto';
 import * as argon from "argon2"
 import { unlink } from 'fs/promises';
-import { join } from 'path';
+import { basename, join } from 'path';
+import { UpdateStaffDto } from './dto/update.dto';
 
 type UserType = { branch_id: number, center_id: number }
 
@@ -39,7 +40,8 @@ export class StaffService {
         await this.checkBranch(user, branchId)
         const staff = await this.prisma.staff.findMany({
             where: {
-                branch_id: branchId
+                branch_id: branchId,
+                status: "active"
             },
             select: {
                 id: true,
@@ -56,6 +58,34 @@ export class StaffService {
         return {
             success: true,
             data: staff
+        }
+    }
+
+    async getStaffById(id: number, user: UserType) {
+        const existStaff = await this.prisma.staff.findFirst({
+            where: { id, status: "active" },
+            select: {
+                id: true,
+                fullname: true,
+                role: true,
+                phone: true,
+                email: true,
+                photo: true,
+                birthdate: true,
+                branch_id: true,
+                created_at: true,
+            }
+        })
+
+        if (!existStaff || !existStaff.branch_id) {
+            throw new NotFoundException("Staff not found")
+        }
+
+        await this.checkBranch(user, existStaff.branch_id)
+
+        return {
+            success: true,
+            data: existStaff
         }
     }
 
@@ -92,6 +122,78 @@ export class StaffService {
         } catch (error) {
             await this.removeFile(photo)
             throw error
+        }
+    }
+
+    async updateStaff(id: number, payload: UpdateStaffDto, user: UserType, photo?: string) {
+        try {
+            const existStaff = await this.prisma.staff.findFirst({
+                where: { id, status: "active" }
+            })
+
+            if (!existStaff || !existStaff.branch_id) {
+                throw new NotFoundException("Staff not found")
+            }
+
+            await this.checkBranch(user, existStaff.branch_id)
+
+            if (payload.phone && payload.phone !== existStaff.phone) {
+                const existPhone = await this.prisma.staff.findFirst({
+                    where: {
+                        phone: payload.phone,
+                        branch_id: existStaff.branch_id,
+                        id: { not: id }
+                    }
+                })
+
+                if (existPhone) {
+                    throw new ConflictException("Staff already exist in this branch")
+                }
+            }
+
+            await this.prisma.staff.update({
+                where: { id },
+                data: {
+                    ...payload,
+                    birthdate: payload.birthdate ? new Date(payload.birthdate) : undefined,
+                    password: payload.password ? await argon.hash(payload.password) : undefined,
+                    photo: photo ? `/uploads/staff/${photo}` : undefined
+                }
+            })
+
+            if (photo && existStaff.photo) {
+                await this.removeFile(basename(existStaff.photo))
+            }
+
+            return {
+                success: true,
+                message: "Staff updated!"
+            }
+        } catch (error) {
+            await this.removeFile(photo)
+            throw error
+        }
+    }
+
+    async deleteStaff(id: number, user: UserType) {
+        const existStaff = await this.prisma.staff.findFirst({
+            where: { id, status: "active" }
+        })
+
+        if (!existStaff || !existStaff.branch_id) {
+            throw new NotFoundException("Staff not found")
+        }
+
+        await this.checkBranch(user, existStaff.branch_id)
+
+        await this.prisma.staff.update({
+            where: { id },
+            data: { status: "delete" }
+        })
+
+        return {
+            success: true,
+            message: "Staff deleted!"
         }
     }
 }
