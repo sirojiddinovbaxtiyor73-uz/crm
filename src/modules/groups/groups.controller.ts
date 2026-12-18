@@ -16,29 +16,29 @@ type ReqType = Request & { user: { id: number, branch_id: number, center_id: num
 export class GroupsController {
     constructor(private readonly groupService: GroupsService) { }
     
-    @ApiOperation({ summary: `${Roles.admin}` })
+    @ApiOperation({ summary: `${Roles.admin},${Roles.creator}` })
     @UseGuards(AuthGuard, RoleGuard)
-    @RolesGuard(Roles.admin)
+    @RolesGuard(Roles.admin,Roles.creator)
     @Get("all")
     async getAllGroups(@Req() req: ReqType) {
         return this.groupService.getAllGroups(req.user)
     }
     
-    @ApiOperation({ summary: `${Roles.admin}` })
+    @ApiOperation({ summary: `${Roles.admin},${Roles.creator}` })
     @UseGuards(AuthGuard, RoleGuard)
-    @RolesGuard(Roles.admin)
-    @Get(":id")
+    @RolesGuard(Roles.admin,Roles.creator)
+    @Get(":groupId")
     async getGroupById(
-        @Param("id", ParseIntPipe) id: number,
+        @Param("groupId", ParseIntPipe) id: number,
         @Req() req: ReqType
     ) {
         return this.groupService.getGroupById(id, req.user)
     }
 
 
-    @ApiOperation({ summary: `${Roles.admin}` })
+    @ApiOperation({ summary: `${Roles.admin},${Roles.creator}` })
     @UseGuards(AuthGuard, RoleGuard)
-    @RolesGuard(Roles.admin)
+    @RolesGuard(Roles.admin,Roles.creator)
     @Post()
     async createGroup(
         @Body() payload: CreateGroupDto,
@@ -49,9 +49,9 @@ export class GroupsController {
 
 
     
-    @ApiOperation({ summary: `${Roles.admin}` })
+    @ApiOperation({ summary: `${Roles.admin},${Roles.creator}` })
     @UseGuards(AuthGuard, RoleGuard)
-    @RolesGuard(Roles.admin)
+    @RolesGuard(Roles.admin,Roles.creator)
     @Delete(":id")
     async deleteGroup(
         @Param("id", ParseIntPipe) id: number,
@@ -60,9 +60,9 @@ export class GroupsController {
         return this.groupService.deleteGroup(id, req.user)
     }
     
-    @ApiOperation({ summary: `${Roles.admin}` })
+    @ApiOperation({ summary: `${Roles.admin},${Roles.creator}` })
     @UseGuards(AuthGuard, RoleGuard)
-    @RolesGuard(Roles.admin)
+    @RolesGuard(Roles.admin,Roles.creator)
     @Patch(":id")
     async updateGroup(
         @Param("id", ParseIntPipe) id: number,

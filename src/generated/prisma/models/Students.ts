@@ -291,7 +291,6 @@ export type StudentsWhereInput = {
   branch?: Prisma.XOR<Prisma.BranchesScalarRelationFilter, Prisma.BranchesWhereInput>
   staff?: Prisma.XOR<Prisma.StaffScalarRelationFilter, Prisma.StaffWhereInput>
   groupStudents?: Prisma.GroupStudentsListRelationFilter
-  teachersGroups?: Prisma.TeachersGroupListRelationFilter
 }
 
 export type StudentsOrderByWithRelationInput = {
@@ -311,7 +310,6 @@ export type StudentsOrderByWithRelationInput = {
   branch?: Prisma.BranchesOrderByWithRelationInput
   staff?: Prisma.StaffOrderByWithRelationInput
   groupStudents?: Prisma.GroupStudentsOrderByRelationAggregateInput
-  teachersGroups?: Prisma.TeachersGroupOrderByRelationAggregateInput
 }
 
 export type StudentsWhereUniqueInput = Prisma.AtLeast<{
@@ -335,7 +333,6 @@ export type StudentsWhereUniqueInput = Prisma.AtLeast<{
   branch?: Prisma.XOR<Prisma.BranchesScalarRelationFilter, Prisma.BranchesWhereInput>
   staff?: Prisma.XOR<Prisma.StaffScalarRelationFilter, Prisma.StaffWhereInput>
   groupStudents?: Prisma.GroupStudentsListRelationFilter
-  teachersGroups?: Prisma.TeachersGroupListRelationFilter
 }, "id" | "branch_id_phone">
 
 export type StudentsOrderByWithAggregationInput = {
@@ -392,7 +389,6 @@ export type StudentsCreateInput = {
   branch: Prisma.BranchesCreateNestedOneWithoutStudentsInput
   staff: Prisma.StaffCreateNestedOneWithoutStudentsInput
   groupStudents?: Prisma.GroupStudentsCreateNestedManyWithoutStudentInput
-  teachersGroups?: Prisma.TeachersGroupCreateNestedManyWithoutStudentsInput
 }
 
 export type StudentsUncheckedCreateInput = {
@@ -410,7 +406,6 @@ export type StudentsUncheckedCreateInput = {
   created_at?: Date | string
   updated_at?: Date | string
   groupStudents?: Prisma.GroupStudentsUncheckedCreateNestedManyWithoutStudentInput
-  teachersGroups?: Prisma.TeachersGroupUncheckedCreateNestedManyWithoutStudentsInput
 }
 
 export type StudentsUpdateInput = {
@@ -427,7 +422,6 @@ export type StudentsUpdateInput = {
   branch?: Prisma.BranchesUpdateOneRequiredWithoutStudentsNestedInput
   staff?: Prisma.StaffUpdateOneRequiredWithoutStudentsNestedInput
   groupStudents?: Prisma.GroupStudentsUpdateManyWithoutStudentNestedInput
-  teachersGroups?: Prisma.TeachersGroupUpdateManyWithoutStudentsNestedInput
 }
 
 export type StudentsUncheckedUpdateInput = {
@@ -445,7 +439,6 @@ export type StudentsUncheckedUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   groupStudents?: Prisma.GroupStudentsUncheckedUpdateManyWithoutStudentNestedInput
-  teachersGroups?: Prisma.TeachersGroupUncheckedUpdateManyWithoutStudentsNestedInput
 }
 
 export type StudentsCreateManyInput = {
@@ -501,11 +494,6 @@ export type StudentsListRelationFilter = {
 
 export type StudentsOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type StudentsNullableScalarRelationFilter = {
-  is?: Prisma.StudentsWhereInput | null
-  isNot?: Prisma.StudentsWhereInput | null
 }
 
 export type StudentsBranch_idPhoneCompoundUniqueInput = {
@@ -662,22 +650,6 @@ export type StudentsUncheckedUpdateManyWithoutStaffNestedInput = {
   deleteMany?: Prisma.StudentsScalarWhereInput | Prisma.StudentsScalarWhereInput[]
 }
 
-export type StudentsCreateNestedOneWithoutTeachersGroupsInput = {
-  create?: Prisma.XOR<Prisma.StudentsCreateWithoutTeachersGroupsInput, Prisma.StudentsUncheckedCreateWithoutTeachersGroupsInput>
-  connectOrCreate?: Prisma.StudentsCreateOrConnectWithoutTeachersGroupsInput
-  connect?: Prisma.StudentsWhereUniqueInput
-}
-
-export type StudentsUpdateOneWithoutTeachersGroupsNestedInput = {
-  create?: Prisma.XOR<Prisma.StudentsCreateWithoutTeachersGroupsInput, Prisma.StudentsUncheckedCreateWithoutTeachersGroupsInput>
-  connectOrCreate?: Prisma.StudentsCreateOrConnectWithoutTeachersGroupsInput
-  upsert?: Prisma.StudentsUpsertWithoutTeachersGroupsInput
-  disconnect?: Prisma.StudentsWhereInput | boolean
-  delete?: Prisma.StudentsWhereInput | boolean
-  connect?: Prisma.StudentsWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentsUpdateToOneWithWhereWithoutTeachersGroupsInput, Prisma.StudentsUpdateWithoutTeachersGroupsInput>, Prisma.StudentsUncheckedUpdateWithoutTeachersGroupsInput>
-}
-
 export type StudentsCreateNestedOneWithoutGroupStudentsInput = {
   create?: Prisma.XOR<Prisma.StudentsCreateWithoutGroupStudentsInput, Prisma.StudentsUncheckedCreateWithoutGroupStudentsInput>
   connectOrCreate?: Prisma.StudentsCreateOrConnectWithoutGroupStudentsInput
@@ -705,7 +677,6 @@ export type StudentsCreateWithoutBranchInput = {
   updated_at?: Date | string
   staff: Prisma.StaffCreateNestedOneWithoutStudentsInput
   groupStudents?: Prisma.GroupStudentsCreateNestedManyWithoutStudentInput
-  teachersGroups?: Prisma.TeachersGroupCreateNestedManyWithoutStudentsInput
 }
 
 export type StudentsUncheckedCreateWithoutBranchInput = {
@@ -722,7 +693,6 @@ export type StudentsUncheckedCreateWithoutBranchInput = {
   created_at?: Date | string
   updated_at?: Date | string
   groupStudents?: Prisma.GroupStudentsUncheckedCreateNestedManyWithoutStudentInput
-  teachersGroups?: Prisma.TeachersGroupUncheckedCreateNestedManyWithoutStudentsInput
 }
 
 export type StudentsCreateOrConnectWithoutBranchInput = {
@@ -783,7 +753,6 @@ export type StudentsCreateWithoutStaffInput = {
   updated_at?: Date | string
   branch: Prisma.BranchesCreateNestedOneWithoutStudentsInput
   groupStudents?: Prisma.GroupStudentsCreateNestedManyWithoutStudentInput
-  teachersGroups?: Prisma.TeachersGroupCreateNestedManyWithoutStudentsInput
 }
 
 export type StudentsUncheckedCreateWithoutStaffInput = {
@@ -800,7 +769,6 @@ export type StudentsUncheckedCreateWithoutStaffInput = {
   created_at?: Date | string
   updated_at?: Date | string
   groupStudents?: Prisma.GroupStudentsUncheckedCreateNestedManyWithoutStudentInput
-  teachersGroups?: Prisma.TeachersGroupUncheckedCreateNestedManyWithoutStudentsInput
 }
 
 export type StudentsCreateOrConnectWithoutStaffInput = {
@@ -829,88 +797,6 @@ export type StudentsUpdateManyWithWhereWithoutStaffInput = {
   data: Prisma.XOR<Prisma.StudentsUpdateManyMutationInput, Prisma.StudentsUncheckedUpdateManyWithoutStaffInput>
 }
 
-export type StudentsCreateWithoutTeachersGroupsInput = {
-  phone: string
-  email: string
-  fullname: string
-  birthdate: Date | string
-  gender: $Enums.Gender
-  password: string
-  status?: $Enums.Status
-  photo?: string | null
-  created_at?: Date | string
-  updated_at?: Date | string
-  branch: Prisma.BranchesCreateNestedOneWithoutStudentsInput
-  staff: Prisma.StaffCreateNestedOneWithoutStudentsInput
-  groupStudents?: Prisma.GroupStudentsCreateNestedManyWithoutStudentInput
-}
-
-export type StudentsUncheckedCreateWithoutTeachersGroupsInput = {
-  id?: number
-  branch_id: number
-  phone: string
-  email: string
-  fullname: string
-  birthdate: Date | string
-  gender: $Enums.Gender
-  password: string
-  created_by: number
-  status?: $Enums.Status
-  photo?: string | null
-  created_at?: Date | string
-  updated_at?: Date | string
-  groupStudents?: Prisma.GroupStudentsUncheckedCreateNestedManyWithoutStudentInput
-}
-
-export type StudentsCreateOrConnectWithoutTeachersGroupsInput = {
-  where: Prisma.StudentsWhereUniqueInput
-  create: Prisma.XOR<Prisma.StudentsCreateWithoutTeachersGroupsInput, Prisma.StudentsUncheckedCreateWithoutTeachersGroupsInput>
-}
-
-export type StudentsUpsertWithoutTeachersGroupsInput = {
-  update: Prisma.XOR<Prisma.StudentsUpdateWithoutTeachersGroupsInput, Prisma.StudentsUncheckedUpdateWithoutTeachersGroupsInput>
-  create: Prisma.XOR<Prisma.StudentsCreateWithoutTeachersGroupsInput, Prisma.StudentsUncheckedCreateWithoutTeachersGroupsInput>
-  where?: Prisma.StudentsWhereInput
-}
-
-export type StudentsUpdateToOneWithWhereWithoutTeachersGroupsInput = {
-  where?: Prisma.StudentsWhereInput
-  data: Prisma.XOR<Prisma.StudentsUpdateWithoutTeachersGroupsInput, Prisma.StudentsUncheckedUpdateWithoutTeachersGroupsInput>
-}
-
-export type StudentsUpdateWithoutTeachersGroupsInput = {
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  fullname?: Prisma.StringFieldUpdateOperationsInput | string
-  birthdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  password?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  branch?: Prisma.BranchesUpdateOneRequiredWithoutStudentsNestedInput
-  staff?: Prisma.StaffUpdateOneRequiredWithoutStudentsNestedInput
-  groupStudents?: Prisma.GroupStudentsUpdateManyWithoutStudentNestedInput
-}
-
-export type StudentsUncheckedUpdateWithoutTeachersGroupsInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  branch_id?: Prisma.IntFieldUpdateOperationsInput | number
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  fullname?: Prisma.StringFieldUpdateOperationsInput | string
-  birthdate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  gender?: Prisma.EnumGenderFieldUpdateOperationsInput | $Enums.Gender
-  password?: Prisma.StringFieldUpdateOperationsInput | string
-  created_by?: Prisma.IntFieldUpdateOperationsInput | number
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
-  photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  groupStudents?: Prisma.GroupStudentsUncheckedUpdateManyWithoutStudentNestedInput
-}
-
 export type StudentsCreateWithoutGroupStudentsInput = {
   phone: string
   email: string
@@ -924,7 +810,6 @@ export type StudentsCreateWithoutGroupStudentsInput = {
   updated_at?: Date | string
   branch: Prisma.BranchesCreateNestedOneWithoutStudentsInput
   staff: Prisma.StaffCreateNestedOneWithoutStudentsInput
-  teachersGroups?: Prisma.TeachersGroupCreateNestedManyWithoutStudentsInput
 }
 
 export type StudentsUncheckedCreateWithoutGroupStudentsInput = {
@@ -941,7 +826,6 @@ export type StudentsUncheckedCreateWithoutGroupStudentsInput = {
   photo?: string | null
   created_at?: Date | string
   updated_at?: Date | string
-  teachersGroups?: Prisma.TeachersGroupUncheckedCreateNestedManyWithoutStudentsInput
 }
 
 export type StudentsCreateOrConnectWithoutGroupStudentsInput = {
@@ -973,7 +857,6 @@ export type StudentsUpdateWithoutGroupStudentsInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchesUpdateOneRequiredWithoutStudentsNestedInput
   staff?: Prisma.StaffUpdateOneRequiredWithoutStudentsNestedInput
-  teachersGroups?: Prisma.TeachersGroupUpdateManyWithoutStudentsNestedInput
 }
 
 export type StudentsUncheckedUpdateWithoutGroupStudentsInput = {
@@ -990,7 +873,6 @@ export type StudentsUncheckedUpdateWithoutGroupStudentsInput = {
   photo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teachersGroups?: Prisma.TeachersGroupUncheckedUpdateManyWithoutStudentsNestedInput
 }
 
 export type StudentsCreateManyBranchInput = {
@@ -1021,7 +903,6 @@ export type StudentsUpdateWithoutBranchInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   staff?: Prisma.StaffUpdateOneRequiredWithoutStudentsNestedInput
   groupStudents?: Prisma.GroupStudentsUpdateManyWithoutStudentNestedInput
-  teachersGroups?: Prisma.TeachersGroupUpdateManyWithoutStudentsNestedInput
 }
 
 export type StudentsUncheckedUpdateWithoutBranchInput = {
@@ -1038,7 +919,6 @@ export type StudentsUncheckedUpdateWithoutBranchInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   groupStudents?: Prisma.GroupStudentsUncheckedUpdateManyWithoutStudentNestedInput
-  teachersGroups?: Prisma.TeachersGroupUncheckedUpdateManyWithoutStudentsNestedInput
 }
 
 export type StudentsUncheckedUpdateManyWithoutBranchInput = {
@@ -1084,7 +964,6 @@ export type StudentsUpdateWithoutStaffInput = {
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchesUpdateOneRequiredWithoutStudentsNestedInput
   groupStudents?: Prisma.GroupStudentsUpdateManyWithoutStudentNestedInput
-  teachersGroups?: Prisma.TeachersGroupUpdateManyWithoutStudentsNestedInput
 }
 
 export type StudentsUncheckedUpdateWithoutStaffInput = {
@@ -1101,7 +980,6 @@ export type StudentsUncheckedUpdateWithoutStaffInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   groupStudents?: Prisma.GroupStudentsUncheckedUpdateManyWithoutStudentNestedInput
-  teachersGroups?: Prisma.TeachersGroupUncheckedUpdateManyWithoutStudentsNestedInput
 }
 
 export type StudentsUncheckedUpdateManyWithoutStaffInput = {
@@ -1126,12 +1004,10 @@ export type StudentsUncheckedUpdateManyWithoutStaffInput = {
 
 export type StudentsCountOutputType = {
   groupStudents: number
-  teachersGroups: number
 }
 
 export type StudentsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   groupStudents?: boolean | StudentsCountOutputTypeCountGroupStudentsArgs
-  teachersGroups?: boolean | StudentsCountOutputTypeCountTeachersGroupsArgs
 }
 
 /**
@@ -1149,13 +1025,6 @@ export type StudentsCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
  */
 export type StudentsCountOutputTypeCountGroupStudentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.GroupStudentsWhereInput
-}
-
-/**
- * StudentsCountOutputType without action
- */
-export type StudentsCountOutputTypeCountTeachersGroupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.TeachersGroupWhereInput
 }
 
 
@@ -1176,7 +1045,6 @@ export type StudentsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   branch?: boolean | Prisma.BranchesDefaultArgs<ExtArgs>
   staff?: boolean | Prisma.StaffDefaultArgs<ExtArgs>
   groupStudents?: boolean | Prisma.Students$groupStudentsArgs<ExtArgs>
-  teachersGroups?: boolean | Prisma.Students$teachersGroupsArgs<ExtArgs>
   _count?: boolean | Prisma.StudentsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["students"]>
 
@@ -1237,7 +1105,6 @@ export type StudentsInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   branch?: boolean | Prisma.BranchesDefaultArgs<ExtArgs>
   staff?: boolean | Prisma.StaffDefaultArgs<ExtArgs>
   groupStudents?: boolean | Prisma.Students$groupStudentsArgs<ExtArgs>
-  teachersGroups?: boolean | Prisma.Students$teachersGroupsArgs<ExtArgs>
   _count?: boolean | Prisma.StudentsCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StudentsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1255,7 +1122,6 @@ export type $StudentsPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     branch: Prisma.$BranchesPayload<ExtArgs>
     staff: Prisma.$StaffPayload<ExtArgs>
     groupStudents: Prisma.$GroupStudentsPayload<ExtArgs>[]
-    teachersGroups: Prisma.$TeachersGroupPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1668,7 +1534,6 @@ export interface Prisma__StudentsClient<T, Null = never, ExtArgs extends runtime
   branch<T extends Prisma.BranchesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchesDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchesClient<runtime.Types.Result.GetResult<Prisma.$BranchesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   staff<T extends Prisma.StaffDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StaffDefaultArgs<ExtArgs>>): Prisma.Prisma__StaffClient<runtime.Types.Result.GetResult<Prisma.$StaffPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   groupStudents<T extends Prisma.Students$groupStudentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Students$groupStudentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GroupStudentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  teachersGroups<T extends Prisma.Students$teachersGroupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Students$teachersGroupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeachersGroupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2133,30 +1998,6 @@ export type Students$groupStudentsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.GroupStudentsScalarFieldEnum | Prisma.GroupStudentsScalarFieldEnum[]
-}
-
-/**
- * Students.teachersGroups
- */
-export type Students$teachersGroupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the TeachersGroup
-   */
-  select?: Prisma.TeachersGroupSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the TeachersGroup
-   */
-  omit?: Prisma.TeachersGroupOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.TeachersGroupInclude<ExtArgs> | null
-  where?: Prisma.TeachersGroupWhereInput
-  orderBy?: Prisma.TeachersGroupOrderByWithRelationInput | Prisma.TeachersGroupOrderByWithRelationInput[]
-  cursor?: Prisma.TeachersGroupWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.TeachersGroupScalarFieldEnum | Prisma.TeachersGroupScalarFieldEnum[]
 }
 
 /**

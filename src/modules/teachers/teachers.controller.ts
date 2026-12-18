@@ -30,7 +30,7 @@ export class TeachersController {
 
     
     @ApiOperation({
-        summary: ` ${Roles.creator}`
+        summary: ` ${Roles.creator},${Roles.admin}`
     })
     @ApiBody({
         schema: {

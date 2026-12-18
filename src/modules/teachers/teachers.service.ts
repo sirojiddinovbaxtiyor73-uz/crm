@@ -69,7 +69,8 @@ export class TeachersService {
                 photo: photo ? `/uploads/teachers/${photo}` : null,
                 teachersGroups: {
                     create: payload.groupIds?.map((groupId) => ({
-                        group_id: groupId
+                        group_id: groupId,
+                        branch_id:payload.branch_id
                     }))
                 },
                 branch_id: payload.branch_id,

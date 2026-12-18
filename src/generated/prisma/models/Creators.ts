@@ -328,7 +328,7 @@ export type CreatorsCreateInput = {
   created_at?: Date | string
   updated_at?: Date | string
   center: Prisma.CentersCreateNestedOneWithoutCreatorsInput
-  teachers?: Prisma.TeachersCreateNestedManyWithoutStaffInput
+  teachers?: Prisma.TeachersCreateNestedManyWithoutCreatorsInput
 }
 
 export type CreatorsUncheckedCreateInput = {
@@ -341,7 +341,7 @@ export type CreatorsUncheckedCreateInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
-  teachers?: Prisma.TeachersUncheckedCreateNestedManyWithoutStaffInput
+  teachers?: Prisma.TeachersUncheckedCreateNestedManyWithoutCreatorsInput
 }
 
 export type CreatorsUpdateInput = {
@@ -353,7 +353,7 @@ export type CreatorsUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   center?: Prisma.CentersUpdateOneRequiredWithoutCreatorsNestedInput
-  teachers?: Prisma.TeachersUpdateManyWithoutStaffNestedInput
+  teachers?: Prisma.TeachersUpdateManyWithoutCreatorsNestedInput
 }
 
 export type CreatorsUncheckedUpdateInput = {
@@ -366,7 +366,7 @@ export type CreatorsUncheckedUpdateInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teachers?: Prisma.TeachersUncheckedUpdateManyWithoutStaffNestedInput
+  teachers?: Prisma.TeachersUncheckedUpdateManyWithoutCreatorsNestedInput
 }
 
 export type CreatorsCreateManyInput = {
@@ -459,9 +459,9 @@ export type CreatorsSumOrderByAggregateInput = {
   center_id?: Prisma.SortOrder
 }
 
-export type CreatorsScalarRelationFilter = {
-  is?: Prisma.CreatorsWhereInput
-  isNot?: Prisma.CreatorsWhereInput
+export type CreatorsNullableScalarRelationFilter = {
+  is?: Prisma.CreatorsWhereInput | null
+  isNot?: Prisma.CreatorsWhereInput | null
 }
 
 export type CreatorsCreateNestedManyWithoutCenterInput = {
@@ -516,10 +516,12 @@ export type CreatorsCreateNestedOneWithoutTeachersInput = {
   connect?: Prisma.CreatorsWhereUniqueInput
 }
 
-export type CreatorsUpdateOneRequiredWithoutTeachersNestedInput = {
+export type CreatorsUpdateOneWithoutTeachersNestedInput = {
   create?: Prisma.XOR<Prisma.CreatorsCreateWithoutTeachersInput, Prisma.CreatorsUncheckedCreateWithoutTeachersInput>
   connectOrCreate?: Prisma.CreatorsCreateOrConnectWithoutTeachersInput
   upsert?: Prisma.CreatorsUpsertWithoutTeachersInput
+  disconnect?: Prisma.CreatorsWhereInput | boolean
+  delete?: Prisma.CreatorsWhereInput | boolean
   connect?: Prisma.CreatorsWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.CreatorsUpdateToOneWithWhereWithoutTeachersInput, Prisma.CreatorsUpdateWithoutTeachersInput>, Prisma.CreatorsUncheckedUpdateWithoutTeachersInput>
 }
@@ -532,7 +534,7 @@ export type CreatorsCreateWithoutCenterInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
-  teachers?: Prisma.TeachersCreateNestedManyWithoutStaffInput
+  teachers?: Prisma.TeachersCreateNestedManyWithoutCreatorsInput
 }
 
 export type CreatorsUncheckedCreateWithoutCenterInput = {
@@ -544,7 +546,7 @@ export type CreatorsUncheckedCreateWithoutCenterInput = {
   status?: $Enums.Status
   created_at?: Date | string
   updated_at?: Date | string
-  teachers?: Prisma.TeachersUncheckedCreateNestedManyWithoutStaffInput
+  teachers?: Prisma.TeachersUncheckedCreateNestedManyWithoutCreatorsInput
 }
 
 export type CreatorsCreateOrConnectWithoutCenterInput = {
@@ -669,7 +671,7 @@ export type CreatorsUpdateWithoutCenterInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teachers?: Prisma.TeachersUpdateManyWithoutStaffNestedInput
+  teachers?: Prisma.TeachersUpdateManyWithoutCreatorsNestedInput
 }
 
 export type CreatorsUncheckedUpdateWithoutCenterInput = {
@@ -681,7 +683,7 @@ export type CreatorsUncheckedUpdateWithoutCenterInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teachers?: Prisma.TeachersUncheckedUpdateManyWithoutStaffNestedInput
+  teachers?: Prisma.TeachersUncheckedUpdateManyWithoutCreatorsNestedInput
 }
 
 export type CreatorsUncheckedUpdateManyWithoutCenterInput = {

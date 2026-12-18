@@ -69,21 +69,23 @@ model Creators {
 }
 
 model Branches {
-  id         Int        @id @default(autoincrement())
-  center_id  Int
-  name       String
-  phone      String
-  addres     String
-  status     Status     @default(active)
-  created_at DateTime   @default(now())
-  updated_at DateTime   @updatedAt
-  center     Centers    @relation(fields: [center_id], references: [id])
-  rooms      Rooms[]
-  courses    Courses[]
-  teachers   Teachers[]
-  groups     Groups[]
-  students   Students[]
-  staffs     Staff[]
+  id             Int             @id @default(autoincrement())
+  center_id      Int
+  name           String
+  phone          String
+  addres         String
+  status         Status          @default(active)
+  created_at     DateTime        @default(now())
+  updated_at     DateTime        @updatedAt
+  center         Centers         @relation(fields: [center_id], references: [id])
+  rooms          Rooms[]
+  courses        Courses[]
+  teachers       Teachers[]
+  groups         Groups[]
+  students       Students[]
+  staffs         Staff[]
+  teachersGroups TeachersGroup[]
+  groupStudents  GroupStudents[]
 
   @@unique([center_id, name])
   @@unique([phone, name])
@@ -107,6 +109,7 @@ model Staff {
 
   groups   Groups[]
   students Students[]
+  teachers Teachers[]
 
   @@unique([branch_id, phone])
 }
@@ -147,7 +150,7 @@ model Courses {
 model Teachers {
   id         Int      @id @default(autoincrement())
   branch_id  Int
-  created_by Int
+  created_by Int?
   phone      String
   email      String
   fullname   String
@@ -160,9 +163,11 @@ model Teachers {
   updated_at DateTime @updatedAt
 
   branch         Branches        @relation(fields: [branch_id], references: [id])
-  staff          Creators        @relation(fields: [created_by], references: [id])
+  staff          Staff?          @relation(fields: [created_by], references: [id])
   teachersGroups TeachersGroup[]
   staffId        Int?
+  creators       Creators?       @relation(fields: [creatorsId], references: [id])
+  creatorsId     Int?
 
   @@unique([branch_id, phone])
 }
@@ -196,14 +201,15 @@ model TeachersGroup {
   id         Int      @id @default(autoincrement())
   teacher_id Int
   group_id   Int
+  branch_id  Int
   status     Status   @default(active)
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
 
-  teacher    Teachers  @relation(fields: [teacher_id], references: [id])
-  group      Groups    @relation(fields: [group_id], references: [id])
-  students   Students? @relation(fields: [studentIds], references: [id])
-  studentIds Int?
+  branch Branches @relation(fields: [branch_id], references: [id])
+
+  teacher Teachers @relation(fields: [teacher_id], references: [id])
+  group   Groups   @relation(fields: [group_id], references: [id])
 
   @@unique([teacher_id, group_id])
 }
@@ -226,22 +232,23 @@ model Students {
   branch Branches @relation(fields: [branch_id], references: [id])
   staff  Staff    @relation(fields: [created_by], references: [id])
 
-  groupStudents  GroupStudents[]
-  teachersGroups TeachersGroup[]
+  groupStudents GroupStudents[]
 
   @@unique([branch_id, phone])
 }
 
 model GroupStudents {
-  id         Int      @id @default(autoincrement())
+  id         Int @id @default(autoincrement())
   student_id Int
   group_id   Int
+  branch_id  Int
+
   status     Status   @default(active)
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
-
-  group   Groups   @relation(fields: [group_id], references: [id])
-  student Students @relation(fields: [student_id], references: [id])
+  branch     Branches @relation(fields: [branch_id], references: [id])
+  group      Groups   @relation(fields: [group_id], references: [id])
+  student    Students @relation(fields: [student_id], references: [id])
 
   @@unique([student_id, group_id])
 }

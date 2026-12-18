@@ -15,6 +15,10 @@ export class GroupsService {
     }
 
     async getGroupById(id: number, user: UserType) {
+
+        if (!user?.branch_id) {
+            throw new BadRequestException("This account is not attached to any branch")
+        }
         const group = await this.prisma.groups.findFirst({
             where: {
                 id,
@@ -68,7 +72,7 @@ export class GroupsService {
 
         const { teachersGroups, groupStudents, ...rest } = group
 
-    
+
         return {
             success: true,
             data: {
@@ -81,6 +85,10 @@ export class GroupsService {
     }
 
     async getAllGroups(user: UserType) {
+
+        if (!user?.branch_id) {
+            throw new BadRequestException("This account is not attached to any branch")
+        }
         let allGroups = await this.prisma.groups.findMany({
             where: {
                 branch_id: user.branch_id,
@@ -95,6 +103,10 @@ export class GroupsService {
     }
 
     async createGroup(payload: CreateGroupDto, user: UserType) {
+
+        if (!user?.branch_id) {
+            throw new BadRequestException("This account is not attached to any branch")
+        }
 
         const existCourse = await this.prisma.courses.findFirst({
             where: {
@@ -159,6 +171,31 @@ export class GroupsService {
             throw new ConflictException("Room is already booked at this time")
         }
 
+        let existBranchTeacherIds = await this.prisma.teachers.findMany({
+            where: {
+                branch_id: user.branch_id
+            }, select: {
+                id: true
+            }
+        })
+        payload.teacherIds?.map((teacherId) => {
+            if (!existBranchTeacherIds.find((teacher) => teacher.id == teacherId)) {
+                throw new NotFoundException(`Teacher with id ${teacherId} not found in this branch`)
+            }
+        })
+
+        let existBranchStudentIds = await this.prisma.students.findMany({
+            where: {
+                branch_id: user.branch_id
+            }, select: {
+                id: true
+            }
+        })
+        payload.studentIds?.map((studentId) => {
+            if (!existBranchStudentIds.find((student) => student.id == studentId)) {
+                throw new NotFoundException(`Student with id ${studentId} not found in this branch`)
+            }
+        })
 
 
 
@@ -174,12 +211,14 @@ export class GroupsService {
                 week_days: payload.week_days,
                 teachersGroups: {
                     create: payload.teacherIds?.map((teacherId) => ({
-                        teacher_id: teacherId
+                        teacher_id: teacherId,
+                        branch_id: user.branch_id
                     }))
                 },
                 groupStudents: {
                     create: payload.studentIds?.map((studentId) => ({
-                        student_id: studentId
+                        student_id: studentId,
+                        branch_id: user.branch_id
                     }))
                 }
 
@@ -191,8 +230,12 @@ export class GroupsService {
             message: "group created"
         }
     }
-    
+
     async updateGroup(id: number, payload: UpdateGroupDto, user: UserType) {
+
+        if (!user?.branch_id) {
+            throw new BadRequestException("This account is not attached to any branch")
+        }
         const group = await this.prisma.groups.findFirst({
             where: { id, branch_id: user.branch_id, status: "active" }
         })
@@ -257,14 +300,14 @@ export class GroupsService {
             if (payload.teacherIds) {
                 await tx.teachersGroup.deleteMany({ where: { group_id: id } })
                 await tx.teachersGroup.createMany({
-                    data: payload.teacherIds.map((teacher_id) => ({ teacher_id, group_id: id }))
+                    data: payload.teacherIds.map((teacher_id) => ({ teacher_id, group_id: id, branch_id: user.branch_id }))
                 })
             }
 
             if (payload.studentIds) {
                 await tx.groupStudents.deleteMany({ where: { group_id: id } })
                 await tx.groupStudents.createMany({
-                    data: payload.studentIds.map((student_id) => ({ student_id, group_id: id }))
+                    data: payload.studentIds.map((student_id) => ({ student_id, group_id: id, branch_id: user.branch_id }))
                 })
             }
         })
@@ -273,6 +316,10 @@ export class GroupsService {
     }
 
     async deleteGroup(id: number, user: UserType) {
+        if (!user?.branch_id) {
+            throw new BadRequestException("This account is not attached to any branch")
+        }
+        
         const group = await this.prisma.groups.findFirst({
             where: { id, branch_id: user.branch_id, status: "active" }
         })

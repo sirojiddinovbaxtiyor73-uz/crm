@@ -71,7 +71,8 @@ export class StudentsService {
                 branch_id: payload.branch_id,
                 groupStudents: {
                     create: payload.groupIds?.map((groupId) => ({
-                        group_id: groupId
+                        group_id: groupId,
+                        branch_id:payload.branch_id
                     }))
                 },
                 created_by: user.id,

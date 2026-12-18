@@ -181,7 +181,8 @@ export const TeachersScalarFieldEnum = {
   photo: 'photo',
   created_at: 'created_at',
   updated_at: 'updated_at',
-  staffId: 'staffId'
+  staffId: 'staffId',
+  creatorsId: 'creatorsId'
 } as const
 
 export type TeachersScalarFieldEnum = (typeof TeachersScalarFieldEnum)[keyof typeof TeachersScalarFieldEnum]
@@ -209,10 +210,10 @@ export const TeachersGroupScalarFieldEnum = {
   id: 'id',
   teacher_id: 'teacher_id',
   group_id: 'group_id',
+  branch_id: 'branch_id',
   status: 'status',
   created_at: 'created_at',
-  updated_at: 'updated_at',
-  studentIds: 'studentIds'
+  updated_at: 'updated_at'
 } as const
 
 export type TeachersGroupScalarFieldEnum = (typeof TeachersGroupScalarFieldEnum)[keyof typeof TeachersGroupScalarFieldEnum]
@@ -241,6 +242,7 @@ export const GroupStudentsScalarFieldEnum = {
   id: 'id',
   student_id: 'student_id',
   group_id: 'group_id',
+  branch_id: 'branch_id',
   status: 'status',
   created_at: 'created_at',
   updated_at: 'updated_at'
